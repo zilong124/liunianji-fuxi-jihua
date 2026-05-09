@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06060b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="复习计划">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<title>六年级复习计划及实施方法 — 小升初冲刺</title>
+<style>
+/* ============================================
+   CSS Design System
+   ============================================ */
+:root {
+  --bg-deepest: #06060b;
+  --bg-primary: #0a0a14;
+  --bg-card: #111122;
+  --bg-card-hover: #161630;
+  --bg-glass: rgba(18, 18, 34, 0.55);
+
+  --border-subtle: rgba(255,255,255,0.05);
+  --border-medium: rgba(255,255,255,0.08);
+  --border-active: rgba(212,168,83,0.25);
+
+  --gold: #d4a853;
+  --gold-soft: #b8943e;
+  --gold-glow: rgba(212,168,83,0.12);
+  --blue: #7c8cf8;
+  --blue-soft: #6b7de0;
+  --blue-glow: rgba(124,140,248,0.1);
+  --english: #56c9b6;
+  --english-soft: #3dab94;
+  --english-glow: rgba(86,201,182,0.1);
+  --pomodoro-red: #ef4444;
+  --pomodoro-green: #22c55e;
+  --checkin-streak: #f59e0b;
+  --success: #4ade80;
+  --warning: #f59e0b;
+
+  --text-primary: #e8e8ed;
+  --text-secondary: #9a9aad;
+  --text-muted: #5c5c6e;
+
+  --font-display: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, sans-serif;
+  --font-body: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", "Consolas", "Fira Code", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --tab-bar-height: 56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; color-scheme: dark; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deepest);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  counter-reset: phase;
+}
+
+/* Background atmosphere */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,140,248,0.035) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 40%, rgba(212,168,83,0.025) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(124,140,248,0.025) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed; inset: 0; opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ============================================
+   Fixed Navigation
+   ============================================ */
+.top-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(6,6,11,0.82);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center;
+  padding: 0 40px; height: 56px;
+}
+.nav-brand {
+  font-weight: 700; font-size: 0.95rem;
+  letter-spacing: -0.01em; white-space: nowrap;
+  margin-right: 32px;
+}
+.nav-brand span { color: var(--gold); }
+.nav-links { display: flex; gap: 8px; }
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 0.82rem; padding: 6px 14px; border-radius: 100px;
+  transition: all 0.25s ease; white-space: nowrap;
+}
+.nav-links a:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+.nav-links a.active { color: var(--gold); background: rgba(212,168,83,0.08); }
+.nav-progress {
+  flex: 1; margin-left: 24px; height: 2px;
+  background: var(--border-subtle); border-radius: 1px; overflow: hidden;
+}
+.nav-progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--gold), #e0c060);
+  border-radius: 1px; transition: width 0.15s linear;
+}
+
+/* ============================================
+   Main Layout
+   ============================================ */
+.page { position: relative; z-index: 1; }
+
+.container {
+  max-width: 960px; margin: 0 auto; padding: 0 32px;
+}
+
+/* Section */
+.section { padding: 80px 0; }
+.section-chinese { border-top: 1px solid var(--border-subtle); }
+.section-math { border-top: 1px solid var(--border-subtle); }
+.section-english { border-top: 1px solid var(--border-subtle); }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.7rem;
+  letter-spacing: 0.14em; color: var(--text-muted);
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.section-tag::before {
+  content: ''; width: 20px; height: 1px; background: var(--border-medium);
+}
+.section-heading {
+  font-size: 2.2rem; font-weight: 700;
+  letter-spacing: -0.02em; margin-bottom: 12px;
+}
+.section-heading .dot { color: var(--gold); }
+.section-sub {
+  font-size: 1.05rem; color: var(--text-secondary);
+  margin-bottom: 48px; max-width: 600px;
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+.hero {
+  padding: 140px 0 100px; text-align: center; position: relative;
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -30%; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(212,168,83,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 20px; border-radius: 100px;
+  border: 1px solid rgba(212,168,83,0.2);
+  font-size: 0.8rem; color: var(--gold);
+  letter-spacing: 0.06em; margin-bottom: 28px;
+}
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800; letter-spacing: -0.035em;
+  line-height: 1.15; margin-bottom: 20px;
+  background: linear-gradient(135deg, #f0f0f5 0%, #c8c8d8 40%, #d4a853 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.1rem; color: var(--text-secondary);
+  line-height: 1.7; max-width: 560px; margin-bottom: 44px;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 56px; flex-wrap: wrap;
+}
+.hero-stat-val {
+  font-size: 2.2rem; font-weight: 700; color: var(--gold);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.hero-stat-lbl {
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;
+}
+.hero-countdown {
+  display: flex; gap: 16px; justify-content: center;
+  margin-top: 28px; flex-wrap: wrap;
+}
+.countdown-unit {
+  background: var(--bg-glass); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); padding: 14px 20px;
+  min-width: 80px; text-align: center;
+}
+.countdown-num {
+  font-size: 2rem; font-weight: 700; font-family: var(--font-mono);
+  color: var(--gold); font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.countdown-lbl {
+  font-size: 0.72rem; color: var(--text-muted);
+  letter-spacing: 0.06em; margin-top: 4px;
+}
+.hero-scroll {
+  position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 44px; border: 2px solid rgba(255,255,255,0.12);
+  border-radius: 13px; z-index: 1;
+}
+.hero-scroll::after {
+  content: '';
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 8px; background: rgba(255,255,255,0.25);
+  border-radius: 2px;
+  animation: hero-scroll-dot 2s ease-in-out infinite;
+}
+@keyframes hero-scroll-dot {
+  0%, 100% { top: 8px; opacity: 0; }
+  50% { top: 20px; opacity: 1; }
+}
+
+/* ============================================
+   Timeline
+   ============================================ */
+.timeline { position: relative; padding-left: 36px; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 13px; top: 10px; bottom: 10px; width: 1px;
+  background: linear-gradient(180deg, transparent 0%, var(--border-medium) 8%, var(--border-medium) 92%, transparent 100%);
+}
+.timeline-item {
+  position: relative; margin-bottom: 44px;
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); padding: 28px 28px 28px 36px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item:hover { border-color: var(--border-active); background: var(--bg-card-hover); }
+.timeline-dot {
+  position: absolute; left: -23px; top: 34px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg-deepest); border: 2px solid var(--gold); z-index: 1;
+}
+.timeline-dot::after {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  background: var(--gold-glow); opacity: 0; transition: opacity 0.3s ease;
+}
+.timeline-item:hover .timeline-dot::after { opacity: 1; }
+.timeline-phase {
+  font-family: var(--font-mono); font-size: 0.68rem;
+  letter-spacing: 0.14em; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.timeline-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+.timeline-desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.75; }
+.timeline-desc ul { list-style: none; padding: 0; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.timeline-desc li {
+  font-size: 0.82rem; padding: 3px 12px; border-radius: 100px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+.timeline-period {
+  font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);
+  margin-top: 10px;
+}
+
+/* ============================================
+   Subject Grid — two columns for module overview cards
+   ============================================ */
+.module-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px; margin-bottom: 40px;
+}
+.module-card {
+  background: var(--bg-glass); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); padding: 22px 20px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  cursor: default;
+}
+.module-card:hover { border-color: var(--border-active); transform: translateY(-2px); }
+.module-card-num {
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold);
+  letter-spacing: 0.08em; margin-bottom: 6px;
+}
+.module-card-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.01em; }
+.module-card-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+
+.module-card.math .module-card-num { color: var(--blue); }
+.module-card.math:hover { border-color: rgba(124,140,248,0.25); }
+.module-card.english .module-card-num { color: var(--english); }
+.module-card.english:hover { border-color: rgba(86,201,182,0.25); }
+
+/* ============================================
+   Accordion
+   ============================================ */
+.accordion {
+  border: 1px solid var(--border-medium); border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.accordion-item { border-bottom: 1px solid var(--border-subtle); }
+.accordion-item:last-child { border-bottom: none; }
+.acc-trigger {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px; background: transparent; border: none;
+  color: var(--text-primary); font: inherit; font-size: 1.02rem;
+  font-weight: 600; cursor: pointer; transition: background 0.2s ease;
+  letter-spacing: -0.01em; text-align: left; gap: 12px;
+}
+.acc-trigger:hover { background: rgba(255,255,255,0.015); }
+.acc-trigger-icon {
+  font-size: 1.3rem; flex-shrink: 0; width: 28px; text-align: center;
+}
+.acc-arrow {
+  width: 20px; height: 20px; flex-shrink: 0;
+  transition: transform 0.35s ease; opacity: 0.3;
+}
+.accordion-item.open .acc-arrow { transform: rotate(180deg); opacity: 0.65; }
+.acc-content {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.45s ease;
+}
+.accordion-item.open .acc-content { max-height: 2000px; }
+.acc-inner { padding: 8px 22px 24px 64px; }
+
+.acc-inner h4 {
+  font-size: 0.95rem; font-weight: 600; color: var(--gold);
+  margin: 18px 0 8px 0; letter-spacing: -0.01em;
+}
+.acc-inner h4:first-child { margin-top: 0; }
+
+.acc-inner p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 8px; }
+
+.acc-inner ul {
+  list-style: none; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px 16px; margin-bottom: 12px;
+}
+.acc-inner li {
+  font-size: 0.9rem; color: var(--text-secondary);
+  padding: 5px 0 5px 16px; position: relative; line-height: 1.6;
+}
+.acc-inner li::before {
+  content: ''; position: absolute; left: 0; top: 13px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--border-medium);
+}
+
+.acc-inner .highlight-box {
+  background: rgba(212,168,83,0.06); border: 1px solid rgba(212,168,83,0.1);
+  border-radius: var(--radius-md); padding: 14px 18px;
+  margin: 12px 0; font-size: 0.9rem; color: var(--text-primary);
+}
+.acc-inner .highlight-box.math-box {
+  background: rgba(124,140,248,0.05); border-color: rgba(124,140,248,0.1);
+}
+.acc-inner .highlight-box.eng-box {
+  background: rgba(86,201,182,0.05); border-color: rgba(86,201,182,0.1);
+}
+.acc-inner h4.eng-heading { color: var(--english); }
+.acc-inner .formula {
+  font-family: var(--font-mono); color: var(--blue);
+  background: rgba(124,140,248,0.06); padding: 2px 8px;
+  border-radius: var(--radius-sm); font-size: 0.88rem;
+}
+
+/* ============================================
+   Checklist
+   ============================================ */
+.checklist-section { margin-top: 32px; }
+.checklist-title {
+  font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;
+  letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px;
+}
+.checklist-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+}
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  transition: background 0.2s ease; cursor: pointer;
+  font-size: 0.9rem; user-select: none;
+}
+.check-item:hover { background: rgba(255,255,255,0.025); }
+.check-box {
+  width: 18px; height: 18px; border: 2px solid var(--border-medium);
+  border-radius: 4px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s ease;
+}
+.check-item.done .check-box {
+  background: var(--success); border-color: var(--success);
+}
+.check-item.done .check-label {
+  color: var(--text-muted); text-decoration: line-through;
+}
+.check-mark {
+  color: var(--bg-deepest); font-size: 0.65rem; font-weight: 700;
+  opacity: 0; transform: scale(0); transition: all 0.2s ease;
+}
+.check-item.done .check-mark { opacity: 1; transform: scale(1); }
+
+/* ============================================
+   Schedule Table
+   ============================================ */
+.schedule-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+@media (max-width: 640px) { .schedule-grid { grid-template-columns: 1fr; } }
+
+.schedule-card {
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.schedule-card-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--border-subtle);
+  font-weight: 600; font-size: 1rem; letter-spacing: -0.01em;
+  display: flex; align-items: center; gap: 8px;
+}
+.schedule-card-header .icon { font-size: 1.1rem; }
+.schedule-table { width: 100%; border-collapse: collapse; }
+.schedule-table th {
+  font-size: 0.72rem; color: var(--text-muted); font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 10px 16px; text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.schedule-table td {
+  padding: 10px 16px; font-size: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+.schedule-table tr:last-child td { border-bottom: none; }
+.schedule-table .time { color: var(--gold); font-family: var(--font-mono); font-size: 0.82rem; white-space: nowrap; }
+.schedule-table .task { color: var(--text-primary); }
+
+/* ============================================
+   Daily Check-In
+   ============================================ */
+.checkin-calendar {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+}
+.day-card {
+  background: var(--bg-glass); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  padding: 14px 10px; text-align: center; cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+.day-card:hover { border-color: var(--border-active); }
+.day-card.today { border-color: var(--gold); box-shadow: 0 0 16px var(--gold-glow); }
+.day-card.done-all { border-color: var(--success); }
+.day-date { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+.day-name { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.day-dot-row { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+.day-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border-medium); transition: background 0.2s ease;
+}
+.day-dot.done.chinese-dot { background: var(--gold); }
+.day-dot.done.math-dot { background: var(--blue); }
+.day-dot.done.english-dot { background: var(--english); }
+.checkin-streak-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 100px;
+  background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25);
+  font-size: 0.82rem; color: var(--checkin-streak);
+}
+
+/* ============================================
+   Pomodoro Timer
+   ============================================ */
+.pomo-fab {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--bg-card); border: 2px solid var(--pomodoro-red);
+  color: var(--text-primary); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+}
+.pomo-fab:hover { border-color: var(--gold); transform: scale(1.08); }
+.pomo-fab.running { border-color: var(--pomodoro-green); animation: pomo-pulse 2s ease-in-out infinite; }
+@keyframes pomo-pulse {
+  0%, 100% { box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+  50% { box-shadow: 0 4px 36px rgba(34,197,94,0.35); }
+}
+.pomo-panel {
+  position: fixed; bottom: 92px; right: 28px; z-index: 999;
+  background: var(--bg-card); border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg); padding: 24px;
+  width: 280px; text-align: center;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  display: none;
+}
+.pomo-panel.open { display: block; }
+.pomo-clock {
+  font-family: var(--font-mono); font-size: 3rem; font-weight: 700;
+  color: var(--gold); font-variant-numeric: tabular-nums;
+  position: absolute; top: 53%; left: 50%; transform: translate(-50%, -50%);
+  margin: 0;
+}
+.pomo-label { font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.04em; margin-top: 8px; }
+.pomo-btn-row { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+.pomo-btn {
+  padding: 8px 18px; border-radius: 100px; border: 1px solid var(--border-medium);
+  background: transparent; color: var(--text-primary); cursor: pointer;
+  font-size: 0.82rem; transition: all 0.2s ease;
+}
+.pomo-btn:hover { background: rgba(255,255,255,0.05); border-color: var(--border-active); }
+.pomo-btn.primary { background: var(--pomodoro-red); border-color: var(--pomodoro-red); color: #fff; }
+.pomo-btn.primary:hover { background: #dc2626; }
+.pomo-ring {
+  position: relative; width: 140px; height: 140px; margin: 0 auto;
+}
+.pomo-ring svg { transform: rotate(-90deg); }
+.pomo-ring-bg { fill: none; stroke: var(--border-subtle); stroke-width: 6; }
+.pomo-ring-fill {
+  fill: none; stroke: var(--pomodoro-red); stroke-width: 6;
+  stroke-linecap: round; transition: stroke-dashoffset 0.3s linear;
+}
+.pomo-ring-fill.break { stroke: var(--pomodoro-green); }
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+  padding: 60px 0 40px; text-align: center;
+  border-top: 1px solid var(--border-subtle);
+}
+.footer-resources {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; max-width: 720px; margin: 0 auto 40px; text-align: left;
+}
+.resource-card {
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); padding: 16px;
+  transition: border-color 0.3s ease;
+}
+.resource-card:hover { border-color: var(--border-active); }
+.resource-cat { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 4px; }
+.resource-name { font-size: 0.92rem; font-weight: 600; }
+.resource-desc { font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; }
+.footer-text { font-size: 0.85rem; color: var(--text-muted); }
+
+/* ============================================
+   Print
+   ============================================ */
+@media print {
+  /* Hide interactive / visual-only elements */
+  .top-nav, .hero-scroll, .hero-badge,
+  .hero-countdown, .hero-stats, .nav-progress { display: none !important; }
+
+  /* Reset backgrounds */
+  body, body::before, body::after { background: #fff !important; }
+  body { color: #111; }
+  .hero::before { background: none !important; }
+
+  /* Unfold all accordions */
+  .acc-content { max-height: none !important; overflow: visible !important; }
+  .accordion-item { break-inside: avoid; }
+  .acc-trigger { cursor: default; pointer-events: none; }
+
+  /* Hero title override */
+  .hero-title {
+    -webkit-text-fill-color: #111 !important;
+    background: none !important; color: #111 !important;
+  }
+  .hero-sub { color: #333; }
+
+  /* Reset accent colors for readability */
+  .section-tag, .acc-inner h4 { color: #222; }
+  .formula { color: #111; background: #eee; }
+  .highlight-box {
+    border: 1px solid #ccc !important; background: #f9f9f9 !important; color: #111;
+  }
+  .highlight-box.math-box, .highlight-box.eng-box {
+    border: 1px solid #ccc !important; background: #f9f9f9 !important;
+  }
+  .hero-stat-val, .acc-inner h4.eng-heading { color: #222; }
+
+  /* Page breaking */
+  .section { break-inside: avoid; page-break-inside: avoid; }
+  .section-heading { break-after: avoid; }
+  .timeline-item, .schedule-card, .resource-card { break-inside: avoid; }
+
+  /* Checklist: show state, disable interaction */
+  .check-item { display: flex !important; break-inside: avoid; }
+  .check-item .check-box {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .check-item.done .check-box {
+    background: #000 !important; border-color: #000 !important;
+  }
+  .check-item.done .check-mark { opacity: 1; transform: scale(1); color: #fff; }
+
+  /* Page setup */
+  @page { margin: 1.5cm; size: A4; }
+
+  /* Lighten decorative elements */
+  .timeline::before, .gold-line { background: #ccc; }
+  .module-card, .schedule-card, .resource-card { border-color: #ccc; }
+  .accordion { border-color: #ccc; }
+}
+
+/* ============================================
+   Mobile: Tab Bar + Overlay (hidden on desktop)
+   ============================================ */
+.tab-bar { display: none; }
+.tab-page { display: block; }
+.pomo-overlay { display: none; }
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+  .top-nav { padding: 0 16px; }
+  .nav-links a { font-size: 0.75rem; padding: 5px 10px; }
+  .nav-progress { display: none; }
+  .container { padding: 0 16px; }
+  .section { padding: 56px 0; }
+  .hero { padding: 100px 0 64px; }
+  .hero-stats { gap: 28px; }
+  .hero-stat-val { font-size: 1.6rem; }
+  .section-heading { font-size: 1.6rem; }
+  .acc-inner { padding: 4px 14px 18px 40px; }
+  .acc-inner ul { grid-template-columns: 1fr; }
+  .checklist-grid { grid-template-columns: 1fr; }
+  .module-grid { grid-template-columns: 1fr; }
+  .timeline { padding-left: 28px; }
+  .timeline-item { padding: 20px 16px 20px 24px; }
+  .hero-countdown { gap: 10px; }
+  .countdown-unit { min-width: 64px; padding: 10px 12px; }
+  .countdown-num { font-size: 1.4rem; }
+  .countdown-lbl { font-size: 0.66rem; }
+
+  /* Mobile Tab System */
+  .top-nav { display: none !important; }
+  .tab-bar {
+    display: flex;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+    height: calc(var(--tab-bar-height) + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+    background: rgba(6,6,11,0.94);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .tab-btn {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px;
+    min-height: var(--tab-bar-height);
+    background: none; border: none; color: var(--text-muted);
+    font-size: 0.65rem; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.2s;
+  }
+  .tab-btn.active { color: var(--gold); }
+  .tab-btn .tab-icon { font-size: 1.25rem; line-height: 1; }
+  .tab-page { display: none; padding-bottom: calc(72px + var(--safe-bottom)); }
+  .tab-page.active { display: block; }
+
+  /* Override desktop section styles for mobile tabs */
+  .tab-page .section { padding: 24px 0; border-top: none; }
+  .tab-page .section:first-child { padding-top: 0; }
+
+  /* Pomodoro fullscreen overlay */
+  .pomo-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: var(--bg-deepest);
+    flex-direction: column; align-items: center; justify-content: center;
+  }
+  .pomo-overlay.open { display: flex; }
+  .pomo-overlay .pomo-close-btn {
+    position: absolute; top: max(16px, var(--safe-top));
+    right: 16px; width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: none; border: none; color: var(--text-muted);
+    font-size: 1.5rem; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pomo-overlay .pomo-ring { margin-top: -40px; }
+
+  /* Mobile module cards: single column */
+  .module-grid { grid-template-columns: 1fr; }
+  .module-card { cursor: default; }
+
+  /* Mobile checklist: full width */
+  .checklist-grid { grid-template-columns: 1fr; }
+  .check-item { min-height: 52px; padding: 14px 16px; }
+  .check-box { width: 24px; height: 24px; min-width: 24px; }
+
+  /* Mobile accordion */
+  .acc-inner { padding: 8px 16px 20px 16px; }
+  .acc-inner ul { grid-template-columns: 1fr; }
+  .acc-trigger { min-height: 56px; padding: 14px 16px; font-size: 0.95rem; }
+
+  /* Check-in horizontal scroll */
+  .checkin-calendar {
+    display: flex; gap: 8px; overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 16px 12px; margin: 0 -16px;
+  }
+  .checkin-calendar::-webkit-scrollbar { display: none; }
+  .day-card {
+    flex: 0 0 120px; scroll-snap-align: start;
+  }
+
+  /* Schedule single column */
+  .schedule-grid { grid-template-columns: 1fr; }
+
+  /* Footer resources */
+  .footer-resources { grid-template-columns: 1fr; }
+
+  /* Hide desktop-only elements */
+  .hero-scroll { display: none; }
+  .nav-progress { display: none; }
+  .pomo-fab { display: none !important; }
+  .pomo-panel { display: none !important; }
+  .page { padding-top: 0; }
+}
+@media (max-width: 480px) {
+  .checkin-calendar { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ============================================
+   Gold divider
+   ============================================ */
+.gold-line {
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 20px 0;
+}
+.gold-line.center { margin: 20px auto; }
+</style>
+</head>
+<body>
+
+<!-- ===== Fixed Navigation ===== -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-brand">六年级<span>复习</span></div>
+  <div class="nav-links">
+    <a href="#plan" class="active">总体规划</a>
+    <a href="#chinese">语文复习</a>
+    <a href="#math">数学复习</a>
+    <a href="#english">英语复习</a>
+    <a href="#checkin">每日打卡</a>
+    <a href="#schedule">每日作息</a>
+    <a href="#resources">资源推荐</a>
+  </div>
+  <div class="nav-progress"><div class="nav-progress-fill" id="progressFill"></div></div>
+</nav>
+
+<div class="page">
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero" id="hero">
+  <div class="hero-badge">✦ 2026 小升初最后冲刺</div>
+  <h1 class="hero-title">六年级复习计划<br>及实施方法</h1>
+  <p class="hero-sub">涵盖语文、数学、英语三大核心学科，三阶段系统推进<br>从基础巩固到综合冲刺，助力孩子顺利迈入初中</p>
+  <div class="hero-stats">
+    <div><div class="hero-stat-val">7</div><div class="hero-stat-lbl">周系统复习</div></div>
+    <div><div class="hero-stat-val">15</div><div class="hero-stat-lbl">大知识模块</div></div>
+    <div><div class="hero-stat-val">800+</div><div class="hero-stat-lbl">核心词汇积累</div></div>
+    <div><div class="hero-stat-val">3</div><div class="hero-stat-lbl">阶段递进</div></div>
+  </div>
+  <div class="hero-countdown" id="countdown">
+    <div class="countdown-unit"><div class="countdown-num" id="cd-days">--</div><div class="countdown-lbl">天</div></div>
+    <div class="countdown-unit"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-lbl">时</div></div>
+    <div class="countdown-unit"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-lbl">分</div></div>
+    <div class="countdown-unit"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-lbl">秒</div></div>
+  </div>
+  <div class="hero-scroll"></div>
+</section>
+
+<!-- ============================================
+     OVERALL PLAN — Three-Phase Timeline
+     ============================================ -->
+<section class="section" id="plan">
+<div class="container">
+  <div class="section-tag">01 · Overall Plan</div>
+  <h2 class="section-heading">三阶段复习规划<span class="dot">.</span></h2>
+  <p class="section-sub">按照「基础巩固 → 专项提升 → 综合冲刺」的递进逻辑，7 周系统覆盖六年级全部核心知识点，兼顾复习深度与广度。</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">第一阶段</div>
+      <div class="timeline-title">基础巩固 · 地毯式梳理</div>
+      <div class="timeline-desc">
+        以六年级上下册课本为核心，逐单元梳理语文和数学的全部知识点。目标是消灭知识盲区，建立系统化的知识框架。每天 3 小时，语文数学交替进行，每周末做一次小检测查漏补缺。
+        <ul>
+          <li>语文：逐课复习生字词 + 必背课文</li>
+          <li>数学：章节知识点思维导图</li>
+          <li>每日口算 + 成语积累</li>
+          <li>周末单元检测卷</li>
+        </ul>
+      </div>
+      <div class="timeline-period">第 1 — 2 周 · 5月12日—5月25日 · 每日 3 小时</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">第二阶段</div>
+      <div class="timeline-title">专项提升 · 分类突破</div>
+      <div class="timeline-desc">
+        针对薄弱环节和考试高频考点进行专题训练。语文重点攻克阅读理解和写作，数学分题型攻克应用题。每周一套完整模拟卷，做后精讲错题。开始建立错题本体系。
+        <ul>
+          <li>语文：阅读答题模板 + 每周一篇作文</li>
+          <li>数学：应用题五大题型分类突破</li>
+          <li>错题本整理与定期回顾</li>
+          <li>每周模拟卷 + 分数追踪</li>
+        </ul>
+      </div>
+      <div class="timeline-period">第 3 — 5 周 · 5月26日—6月14日 · 每日 3.5 小时</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">第三阶段</div>
+      <div class="timeline-title">综合冲刺 · 实战模拟</div>
+      <div class="timeline-desc">
+        全真模拟小升初考试环境，严格按考试时间完成试卷。重点训练时间管理和应试心态。回顾全部错题本内容，确保不犯重复错误。对知识点进行跨章节串联，形成完整知识网络。
+        <ul>
+          <li>每周 2 套全真模拟卷</li>
+          <li>错题本全面回顾</li>
+          <li>应试技巧专项训练</li>
+          <li>心态调整 + 作息优化</li>
+        </ul>
+      </div>
+      <div class="timeline-period">第 6 — 7 周 · 6月15日—6月28日 · 每日 4 小时</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================
+     CHINESE REVIEW
+     ============================================ -->
+<section class="section section-chinese" id="chinese">
+<div class="container">
+  <div class="section-tag">02 · Chinese</div>
+  <h2 class="section-heading">语文复习体系<span class="dot">.</span></h2>
+  <p class="section-sub">覆盖基础知识、阅读理解、写作训练、古诗文积累、综合策略五大模块，全面提升语文素养与应试能力。</p>
+
+  <!-- Module Overview Cards -->
+  <div class="module-grid">
+    <div class="module-card">
+      <div class="module-card-num">模块一</div>
+      <div class="module-card-title">📖 基础知识</div>
+      <div class="module-card-desc">拼音·汉字·词语·成语·病句·修辞·标点·文学常识</div>
+    </div>
+    <div class="module-card">
+      <div class="module-card-num">模块二</div>
+      <div class="module-card-title">📚 阅读理解</div>
+      <div class="module-card-desc">记叙文·说明文·议论文·古诗词·文言文·答题模板</div>
+    </div>
+    <div class="module-card">
+      <div class="module-card-num">模块三</div>
+      <div class="module-card-title">✍️ 写作训练</div>
+      <div class="module-card-desc">记叙文·应用文·想象作文·看图作文·写作技法精讲</div>
+    </div>
+    <div class="module-card">
+      <div class="module-card-num">模块四</div>
+      <div class="module-card-title">📜 古诗文积累</div>
+      <div class="module-card-desc">必背 75 首·文言文入门·名句默写·文学常识梳理</div>
+    </div>
+    <div class="module-card">
+      <div class="module-card-num">模块五</div>
+      <div class="module-card-title">🎯 综合策略</div>
+      <div class="module-card-desc">时间分配·答题技巧·审题方法·错题本体系·心态调整</div>
+    </div>
+  </div>
+
+  <!-- Accordion: Chinese Modules -->
+  <div class="accordion">
+
+    <!-- Module 1: 基础知识 -->
+    <div class="accordion-item open">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">📖</span> 模块一 · 基础知识
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>🔤 拼音</h4>
+        <p>声母 23 个（b p m f d t n l g k h j q x zh ch sh r z c s y w），韵母 24 个（单韵母 6 个：a o e i u ü；复韵母 8 个：ai ei ui ao ou iu ie üe；前鼻韵母 5 个：an en in un ün；后鼻韵母 4 个：ang eng ing ong；特殊韵母 1 个：er），整体认读音节 16 个（zhi chi shi ri zi ci si yi wu yu ye yue yuan yin yun ying）。重点掌握声调标调规则（有 a 标 a 上，没 a 找 o e，i u 并列标在后）、拼写规则（ü 上两点省略规则、隔音符号 ' 的用法）、轻声与儿化音的读法。</p>
+
+        <h4>🀄 汉字</h4>
+        <ul>
+          <li>笔顺规则：先横后竖、先撇后捺、从上到下、从左到右、从外到内、先里头后封口、先中间后两边</li>
+          <li>查字法：音序查字法（知音查形）、部首查字法（知形查音）、数笔画查字法</li>
+          <li>形近字辨析：籍/藉、燥/躁、辨/辩/辫、即/既、已/己/巳、概/慨、练/炼、幅/副</li>
+          <li>多音字归类：着（zhe/zháo/zhuó/zhāo）、差（chā/chà/chāi/cī）、和（hé/hè/huó/huò/hú）</li>
+          <li>同音字区分：在/再、的/地/得、作/做、坐/座、象/像/向</li>
+        </ul>
+
+        <h4>📝 词语</h4>
+        <ul>
+          <li>近义词辨析（按感情色彩/语意轻重/搭配对象）：爱护→保护→拥护、成绩→成就→成果</li>
+          <li>成语积累（按主题分类）：寓言故事类（守株待兔/画蛇添足/刻舟求剑）、历史故事类（完璧归赵/负荆请罪/卧薪尝胆）、描写人物类（神采奕奕/眉清目秀/容光焕发）、描写景色类（山清水秀/繁花似锦/层峦叠嶂）</li>
+          <li>关联词搭配：并列（既…又…）、递进（不但…而且…）、转折（虽然…但是…）、因果（因为…所以…）、假设（如果…就…）、条件（只有…才…/无论…都…）、选择（不是…就是…/宁可…也不…）</li>
+        </ul>
+
+        <h4>🔧 句子</h4>
+        <ul>
+          <li>病句六大类型：成分残缺、搭配不当、重复累赘、词序颠倒、前后矛盾、分类不当。每种类型的识别方法与修改步骤</li>
+          <li>句式转换：把字句 ⇄ 被字句、陈述句 ⇄ 反问句、肯定句 ⇄ 双重否定句、直接引语 ⇄ 间接引语</li>
+          <li>修辞手法：比喻（明喻/暗喻/借喻）、拟人、排比、夸张、反问、设问、对偶、反复。能够辨别并分析其表达效果</li>
+          <li>扩句与缩句：保留主干（主谓宾），删减枝叶（定状补），注意"的、地、得"前后的成分</li>
+        </ul>
+
+        <h4>📍 标点符号</h4>
+        <p>重点掌握：顿号（并列词语间）与逗号（分句间）的区别；分号（并列分句间）的使用场景；冒号（提示下文/总结上文）；引号（直接引用/特殊含义/反语/强调）的双引号与单引号嵌套规则；省略号（六点占两格）；破折号（解释说明/话题转换/声音延长）的用法。</p>
+
+        <h4>📋 文学常识</h4>
+        <ul>
+          <li>四大名著及作者：《三国演义》罗贯中、《水浒传》施耐庵、《西游记》吴承恩、《红楼梦》曹雪芹</li>
+          <li>唐宋八大家：韩愈、柳宗元、欧阳修、苏洵、苏轼、苏辙、王安石、曾巩</li>
+          <li>文房四宝：笔墨纸砚 · 花中四君子：梅兰竹菊 · 岁寒三友：松竹梅</li>
+          <li>常见文言虚词：之、乎、者、也、而、其、以、于、则、乃</li>
+        </ul>
+
+        <div class="highlight-box">
+          <strong>每日训练建议：</strong>每天 10 分钟生字词听写 + 5 个成语积累（含释义与造句）+ 2 个病句修改练习。利用碎片时间用闪卡复习形近字和多音字。
+        </div>
+
+      </div></div>
+    </div>
+
+    <!-- Module 2: 阅读理解 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">📚</span> 模块二 · 阅读理解
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>📖 记叙文阅读</h4>
+        <p>掌握记叙文六要素（时间、地点、人物、起因、经过、结果）。四种分段方法：按时间顺序分段、按地点转换分段、按事情发展顺序分段（起因→经过→结果）、按总分总结构分段。概括段意的三种方法：摘句法（找中心句）、归并法（合并层意）、取主法（抓主要内容）。归纳中心思想的格式：本文通过记叙……（内容），表达了/赞美了/说明了……（思想感情或道理）。</p>
+        <ul>
+          <li>人物描写分析：外貌描写、语言描写、动作描写、心理描写、神态描写——每种描写的作用与答题格式</li>
+          <li>环境描写作用：交代背景、渲染气氛、烘托人物心情、推动情节发展</li>
+          <li>标题的含义与作用：表层含义/深层含义；作为线索/概括内容/点明中心/设置悬念</li>
+          <li>记叙顺序：顺叙、倒叙（制造悬念）、插叙（补充交代）、补叙</li>
+        </ul>
+
+        <h4>📊 说明文阅读</h4>
+        <p>六种说明方法及其答题格式：举例子（具体真切地说明了……）、列数字（准确具体地说明了……）、打比方（生动形象地说明了……）、作比较（突出强调了……）、分类别（条理清楚地说明了……）、下定义（科学准确地说明了……）。说明顺序：时间顺序、空间顺序、逻辑顺序（由主到次、由因到果、由现象到本质）。说明文语言的准确性、严谨性分析。</p>
+
+        <h4>📰 议论文入门</h4>
+        <p>议论文三要素：论点（作者的观点主张）、论据（事实论据/道理论据）、论证（举例论证/道理论证/对比论证/比喻论证）。能够找出文章的中心论点，区分论点与论据，理解论证过程。</p>
+
+        <h4>🏛 古诗词鉴赏</h4>
+        <p>鉴赏四步法：知诗人（了解作者背景与创作时期）→ 解诗题（理解题目含义）→ 明诗意（逐句理解诗句意思）→ 悟诗情（体会作者表达的情感）。常见意象与情感对应：月（思乡）、柳（送别）、梅（高洁）、莲（清正）、菊（隐逸）、雁（思归）、夕阳（感慨时光）。常见写作手法：借景抒情、托物言志、动静结合、虚实相生、用典。</p>
+
+        <h4>📐 通用答题模板</h4>
+        <div class="highlight-box">
+          <strong>概括题：</strong>谁 + 做了什么 + 结果怎样（以人物和事件为中心）<br>
+          <strong>含义题：</strong>表层意思 + 深层含义（与中心思想的关联）<br>
+          <strong>作用题：</strong>内容上（写了什么/表达了什么）+ 结构上（承上启下/首尾呼应/总领全文/总结全文）<br>
+          <strong>赏析题：</strong>修辞手法/描写方法 + 具体内容分析 + 表达效果 + 情感主旨<br>
+          <strong>感想题：</strong>引（引用原文相关内容）+ 感（自己的感受看法）+ 联（联系生活实际）+ 结（总结升华）
+        </div>
+
+      </div></div>
+    </div>
+
+    <!-- Module 3: 写作训练 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">✍️</span> 模块三 · 写作训练
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>📝 记叙文（核心文体）</h4>
+        <p><strong>写人：</strong>选典型事例体现人物特点，运用外貌、语言、动作、心理、神态五种描写方法。避免空泛评价（不说"他很善良"），用具体行为展现（"他把最后一块面包给了流浪猫"）。<br>
+        <strong>记事：</strong>详写事情的经过（高潮部分），略写起因和结果。学习"一波三折"——在主要事件中设置 1-2 个小波折增加可读性。注意六要素完整、条理清晰。<br>
+        <strong>写景：</strong>确定观察顺序（由远到近/由上到下/移步换景），调动多感官描写（看到的形状颜色、听到的声音、闻到的气味、感受到的温度触感），动静结合增强画面感。<br>
+        <strong>状物：</strong>从外形、构造、功能、来历等方面描写，托物言志——通过写物品来表达自己的志向或情感。</p>
+
+        <h4>📨 应用文</h4>
+        <ul>
+          <li>书信：称呼顶格 + 问候语 + 正文 + 祝福语 + 署名 + 日期（格式分必拿）</li>
+          <li>日记：日期 + 星期 + 天气 + 正文（第一人称、真情实感、选当天最有意义的事）</li>
+          <li>读后感：引（概述内容）+ 议（提炼观点）+ 联（联系实际）+ 结（总结感悟），四段式结构</li>
+          <li>通知/请假条/留言条：掌握基本格式，注意语言简洁得体</li>
+        </ul>
+
+        <h4>🚀 想象作文</h4>
+        <p>科幻类（基于科学原理的大胆想象，注意逻辑自洽）、童话类（赋予动植物人格，通过故事传达道理）、未来畅想类（20 年后的……，从生活/科技/环境角度展开）。关键：想象要大胆但要合理，要有完整的故事情节，不能只是罗列想象。</p>
+
+        <h4>🖼 看图作文</h4>
+        <p>单幅图：观察顺序（整体→局部→细节），合理想象画外之前和之后发生的事。多幅图：理清图与图之间的逻辑关系，找到故事发展线索。注意不要脱离画面内容凭空编造，也不要只描述画面不展开想象。</p>
+
+        <h4>🎨 写作技法精讲</h4>
+        <div class="highlight-box">
+          <strong>开头技法：</strong>开门见山（直接入题，简洁有力）、设问开头（制造悬念吸引读者）、描写开头（环境/人物描写营造氛围）、引用开头（名言/诗句/歌词引出主题）<br>
+          <strong>结尾技法：</strong>点题结尾（回扣题目与中心）、首尾呼应（与开头形成呼应）、留白结尾（言有尽而意无穷）、升华结尾（由事及理，由小见大）<br>
+          <strong>过渡技巧：</strong>时间过渡词（不久/过了几天/转眼间/岁月如梭）、空间过渡词（走近一看/放眼望去/穿过……）、逻辑过渡词（不仅如此/然而/与此相反）<br>
+          <strong>细节描写：</strong>放大关键瞬间，用 3-5 句话详写一个动作/表情/场景，让读者"看到"画面而非"知道"情节
+        </div>
+
+      </div></div>
+    </div>
+
+    <!-- Module 4: 古诗文积累 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">📜</span> 模块四 · 古诗文积累
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>📋 必背古诗词 75 首 · 按主题分类</h4>
+        <ul>
+          <li><strong>思乡怀人：</strong>《静夜思》《九月九日忆山东兄弟》《泊船瓜洲》《游子吟》</li>
+          <li><strong>送别离愁：</strong>《送元二使安西》《赠汪伦》《黄鹤楼送孟浩然之广陵》《别董大》</li>
+          <li><strong>边塞征战：</strong>《出塞》《凉州词》（王之涣/王翰）《塞下曲》</li>
+          <li><strong>山水田园：</strong>《望庐山瀑布》《望天门山》《饮湖上初晴后雨》《独坐敬亭山》《山行》</li>
+          <li><strong>咏物言志：</strong>《墨梅》《竹石》《石灰吟》《蜂》《蝉》</li>
+          <li><strong>哲理感悟：</strong>《登鹳雀楼》《题西林壁》《观书有感》《长歌行》</li>
+          <li><strong>爱国情怀：</strong>《示儿》《秋夜将晓出篱门迎凉有感》《己亥杂诗》《夏日绝句》</li>
+          <li><strong>四季时令：</strong>《春晓》《咏柳》《春日》《小池》《晓出净慈寺送林子方》《江雪》</li>
+        </ul>
+
+        <h4>📖 文言文入门</h4>
+        <p>以小学课本中的文言文为基础（《杨氏之子》《伯牙绝弦》《学弈》《两小儿辩日》），积累常见文言实词和虚词。学习基本的文言翻译方法：留（保留人名/地名/官名/朝代名）、换（用现代词替换古语词）、补（补充省略成分）、调（调整倒装语序）、删（删除无实际意义的虚词）。</p>
+        <ul>
+          <li>高频实词：走（跑）、去（离开）、持（拿着）、顾（回头看）、尝（曾经）、故（原因/所以）</li>
+          <li>高频虚词：之（的/到/代词）、而（并且/但是/然后）、以（用/凭借/因为）、于（在/向/比）</li>
+        </ul>
+
+        <h4>✏️ 名句默写 · 高频考点</h4>
+        <p>以下为历年小升初默写高频出现的名句，务必能默写（包括作者和诗题），且能理解名句的含义与情感：</p>
+        <ul>
+          <li>「海内存知己，天涯若比邻」—— 王勃《送杜少府之任蜀州》</li>
+          <li>「谁言寸草心，报得三春晖」—— 孟郊《游子吟》</li>
+          <li>「欲穷千里目，更上一层楼」—— 王之涣《登鹳雀楼》</li>
+          <li>「不识庐山真面目，只缘身在此山中」—— 苏轼《题西林壁》</li>
+          <li>「粉骨碎身浑不怕，要留清白在人间」—— 于谦《石灰吟》</li>
+          <li>「接天莲叶无穷碧，映日荷花别样红」—— 杨万里《晓出净慈寺送林子方》</li>
+          <li>「少壮不努力，老大徒伤悲」—— 汉乐府《长歌行》</li>
+          <li>「春风又绿江南岸，明月何时照我还」—— 王安石《泊船瓜洲》</li>
+        </ul>
+
+        <h4>📚 文学常识梳理</h4>
+        <ul>
+          <li>中国第一部诗歌总集《诗经》，第一部纪传体通史《史记》（司马迁）</li>
+          <li>唐代三大诗人：李白（诗仙·浪漫主义）、杜甫（诗圣·现实主义）、白居易（诗魔·新乐府运动）</li>
+          <li>宋代主要词人：苏轼（豪放派）、李清照（婉约派）、辛弃疾（豪放派·爱国词人）</li>
+          <li>元曲四大家：关汉卿、马致远、郑光祖、白朴</li>
+          <li>鲁迅：原名周树人，《朝花夕拾》《呐喊》《彷徨》</li>
+          <li>老舍：《骆驼祥子》《茶馆》 · 巴金：《家》《春》《秋》</li>
+        </ul>
+
+      </div></div>
+    </div>
+
+    <!-- Module 5: 综合策略 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">🎯</span> 模块五 · 综合策略
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>⏱ 时间分配建议（以 90 分钟试卷为例）</h4>
+        <div class="highlight-box">
+          <strong>基础知识（20 分钟）</strong> → 字词句 + 古诗默写 + 文学常识<br>
+          <strong>阅读理解（35 分钟）</strong> → 2 篇阅读，每篇约 17 分钟（读文 5 分钟 + 答题 12 分钟）<br>
+          <strong>写作（30 分钟）</strong> → 审题 3 分钟 + 列提纲 5 分钟 + 写作 20 分钟 + 检查 2 分钟<br>
+          <strong>检查（5 分钟）</strong> → 优先检查默写和选择题，再检查阅读
+        </div>
+
+        <h4>🔍 答题技巧</h4>
+        <ul>
+          <li>选择题：排除法优先，注意"不正确的是""完全正确的是"等否定/全称词</li>
+          <li>默写题：写完逐字核对，避免同音别字（"春眠不觉晓"不是"春棉不觉晓"）</li>
+          <li>阅读题：先读题再读文，带着问题读文章。答案尽量用文中原词原句，不要仅凭记忆</li>
+          <li>作文：至少要留 30 分钟。开头和结尾打草稿，中间段列关键词提纲。字数要达标（通常 400-500 字）</li>
+        </ul>
+
+        <h4>📓 错题本体系</h4>
+        <p>每道错题记录四要素：① 原题（可剪贴/复印）② 错误答案与错误原因分析（知识盲区 / 审题失误 / 计算错误 / 概念不清）③ 正确答案与解题思路 ④ 同类题变式练习。每周固定时间（如周日晚上）回顾本周错题，每月做一次错题重测。同一类型错误出现 3 次以上要重点标记，作为薄弱环节专项突破。</p>
+
+        <h4>🧠 心态调整</h4>
+        <p>考前两周开始调整作息，保证充足睡眠。考前一天不做新题，翻看错题本和知识框架即可。考试当天早餐不过饱、不过饥，预留充足时间到达考场。遇到不会的题先跳过做标记，等全部完成后再回头思考，不在一个题上消耗过多时间。</p>
+
+      </div></div>
+    </div>
+
+  </div><!-- end accordion -->
+
+  <!-- Chinese Checklist -->
+  <div class="checklist-section">
+    <div class="checklist-title">✅ 语文复习进度跟踪</div>
+    <div class="checklist-grid" id="chineseChecks">
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================
+     MATH REVIEW
+     ============================================ -->
+<section class="section section-math" id="math">
+<div class="container">
+  <div class="section-tag">03 · Math</div>
+  <h2 class="section-heading">数学复习体系<span class="dot">.</span></h2>
+  <p class="section-sub">覆盖数与代数、图形几何、统计概率、应用题、思维拓展五大模块，构建完整的数学知识体系与解题能力。</p>
+
+  <div class="module-grid">
+    <div class="module-card math">
+      <div class="module-card-num">模块一</div>
+      <div class="module-card-title">🔢 数与代数</div>
+      <div class="module-card-desc">分数·百分数·比和比例·负数·简易方程·运算定律</div>
+    </div>
+    <div class="module-card math">
+      <div class="module-card-num">模块二</div>
+      <div class="module-card-title">📐 图形与几何</div>
+      <div class="module-card-desc">圆·圆柱·圆锥·图形变换·位置方向·体积与表面积</div>
+    </div>
+    <div class="module-card math">
+      <div class="module-card-num">模块三</div>
+      <div class="module-card-title">📊 统计与概率</div>
+      <div class="module-card-desc">数据收集整理·统计图·平均数·可能性·数据推断</div>
+    </div>
+    <div class="module-card math">
+      <div class="module-card-num">模块四</div>
+      <div class="module-card-title">📋 应用题专题</div>
+      <div class="module-card-desc">行程·工程·利润·浓度·鸡兔同笼·五大经典题型</div>
+    </div>
+    <div class="module-card math">
+      <div class="module-card-num">模块五</div>
+      <div class="module-card-title">💡 思维拓展</div>
+      <div class="module-card-desc">找规律·数阵图·逻辑推理·奥数入门·数学思想</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+
+    <!-- Math Module 1: 数与代数 -->
+    <div class="accordion-item open">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">🔢</span> 模块一 · 数与代数
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>➗ 分数运算</h4>
+        <p>分数加减法：同分母（分母不变，分子相加减）、异分母（先通分，化为同分母再计算）。分数乘法：分子乘分子、分母乘分母（能约分的先约分再乘）。分数除法：除以一个不为 0 的数等于乘这个数的倒数。混合运算顺序：先乘除后加减，有括号先算括号内的。结果必须化为最简分数。</p>
+        <p><span class="formula">a/b + c/b = (a+c)/b</span> &nbsp; <span class="formula">a/b × c/d = ac/bd</span> &nbsp; <span class="formula">a/b ÷ c/d = a/b × d/c = ad/bc</span></p>
+
+        <h4>💯 百分数</h4>
+        <p>百分数的意义：表示一个数是另一个数的百分之几（百分率/百分比）。百分数与分数、小数的互化：百分数 → 小数（小数点向左移两位，去掉 %）、小数 → 百分数（小数点向右移两位，添上 %）、百分数 → 分数（写成分母为 100 的分数再约分）、分数 → 百分数（化成小数再转为百分数，除不尽时通常保留三位小数）。应用题型：折扣（现价 = 原价 × 折扣）、成数（一成 = 10%）、税率（应纳税额 = 总收入 × 税率）、利率（利息 = 本金 × 利率 × 时间）。</p>
+
+        <h4>⚖ 比和比例</h4>
+        <p>比的意义：两个数相除又叫两个数的比（a : b = a ÷ b = a/b）。比的基本性质：比的前项和后项同时乘或除以相同的数（0 除外），比值不变。化简比：把比化成最简整数比。比例：表示两个比相等的式子。比例的基本性质：在比例里，两个外项的积等于两个内项的积。正比例关系（y/x = k，一定）与反比例关系（xy = k，一定）的判断方法与实际应用。比例尺 = 图上距离 : 实际距离。</p>
+
+        <h4>➖ 负数</h4>
+        <p>负数的意义：表示与正数具有相反意义的量（如零上/零下、收入/支出、地上/地下）。数轴的三要素：原点（0）、正方向（通常向右）、单位长度。正数 &gt; 0 &gt; 负数，两个负数比较大小：负得越多反而越小。正负数加减法的实际应用（温度变化、海拔高度、收支记账）。</p>
+
+        <h4>📐 简易方程</h4>
+        <p>用字母表示数：字母可以表示任意数、数量关系、运算定律和计算公式。方程的意义：含有未知数的等式。等式的性质：等式两边同时加上/减去/乘/除以同一个不为 0 的数，等式仍然成立。解方程步骤：① 写"解" ② 利用等式的性质或运算关系消去已知数 ③ 求出未知数的值 ④ 检验。列方程解应用题的步骤：审题找等量关系 → 设未知数 → 列方程 → 解方程 → 检验 → 作答。</p>
+
+        <h4>📏 运算定律与简便计算</h4>
+        <p>加法交换律 a+b=b+a、加法结合律 (a+b)+c=a+(b+c)、乘法交换律 a×b=b×a、乘法结合律 (a×b)×c=a×(b×c)、乘法分配律 (a+b)×c=a×c+b×c。减法性质 a-b-c=a-(b+c)、除法性质 a÷b÷c=a÷(b×c)。常见的简便计算技巧：凑整法、拆分法、提取公因数。</p>
+
+      </div></div>
+    </div>
+
+    <!-- Math Module 2: 图形与几何 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">📐</span> 模块二 · 图形与几何
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>⭕ 圆</h4>
+        <p>认识圆：圆心（O）决定圆的位置，半径（r）决定圆的大小，直径（d）是通过圆心且两端都在圆上的线段。在同圆或等圆中，d = 2r，圆有无数条对称轴（每条直径所在的直线）。</p>
+        <div class="highlight-box math-box">
+          <strong>核心公式：</strong><br>
+          <span class="formula">周长 C = πd = 2πr</span>（π 取 3.14）<br>
+          <span class="formula">面积 S = πr²</span><br>
+          <span class="formula">圆环面积 S = π(R² - r²)</span>（R 为大圆半径，r 为小圆半径）<br>
+          <span class="formula">扇形面积 S = nπr²/360</span>（n 为圆心角度数）
+        </div>
+
+        <h4>🫙 圆柱</h4>
+        <p>圆柱的特征：两个底面是完全相同的圆，侧面展开是长方形（长 = 底面周长，宽 = 圆柱的高）。</p>
+        <p><span class="formula">侧面积 S侧 = Ch = 2πrh</span>（C 为底面周长，h 为高）</p>
+        <p><span class="formula">表面积 S表 = S侧 + 2S底 = 2πrh + 2πr²</span></p>
+        <p><span class="formula">体积 V = S底 × h = πr²h</span></p>
+
+        <h4>🔺 圆锥</h4>
+        <p>圆锥的特征：一个底面是圆，侧面是曲面，顶点到底面圆心的距离是高（h）。圆锥的体积等于与它等底等高圆柱体积的三分之一。</p>
+        <p><span class="formula">体积 V = ⅓ S底 × h = ⅓ πr²h</span></p>
+
+        <h4>🔄 图形变换</h4>
+        <ul>
+          <li><strong>平移：</strong>图形沿某个方向移动一定距离，大小、形状、方向不变，对应点连线平行且相等</li>
+          <li><strong>旋转：</strong>绕一个点（旋转中心）转动一定角度，大小形状不变，方向和位置改变。三要素：旋转中心、旋转方向（顺时针/逆时针）、旋转角度</li>
+          <li><strong>轴对称：</strong>沿对称轴对折后两侧完全重合。常见对称轴数量：正方形 4 条、长方形 2 条、等边三角形 3 条、圆无数条</li>
+          <li><strong>放大与缩小：</strong>按比例改变图形大小（如 2:1 放大），形状不变，大小改变</li>
+        </ul>
+
+        <h4>📏 小学阶段全部图形公式汇总</h4>
+        <div class="highlight-box math-box">
+          <strong>周长公式：</strong>长方形 C=(a+b)×2 · 正方形 C=4a · 圆 C=πd=2πr<br>
+          <strong>面积公式：</strong>长方形 S=ab · 正方形 S=a² · 平行四边形 S=ah · 三角形 S=ah/2 · 梯形 S=(a+b)h/2 · 圆 S=πr²<br>
+          <strong>体积公式：</strong>长方体 V=abh · 正方体 V=a³ · 圆柱 V=πr²h · 圆锥 V=⅓πr²h
+        </div>
+
+      </div></div>
+    </div>
+
+    <!-- Math Module 3: 统计与概率 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">📊</span> 模块三 · 统计与概率
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>📋 数据收集与整理</h4>
+        <p>统计的基本过程：提出问题 → 收集数据 → 整理数据（分类/排序/分组）→ 描述数据（统计表/统计图）→ 分析数据（找规律/做判断）。数据收集的方法：问卷调查、实验记录、查阅资料、实地测量。注意数据的代表性和样本量。</p>
+
+        <h4>📈 三种统计图</h4>
+        <ul>
+          <li><strong>条形统计图：</strong>用直条的长短表示数量的多少。特点：直观比较各数量的多少。分单式条形图和复式条形图。画图注意：横轴纵轴标注清楚，直条宽度一致，间距均匀</li>
+          <li><strong>折线统计图：</strong>用点表示数量，用线段连接各点。特点：不仅能表示数量多少，更能清晰反映数量的增减变化趋势。适用于温度变化、成绩变化、销售趋势等</li>
+          <li><strong>扇形统计图：</strong>用整个圆表示总数（100%），用圆内各扇形表示各部分占总数的百分比。特点：清晰反映部分与整体的关系。计算：扇形圆心角 = 360° × 百分比</li>
+        </ul>
+
+        <h4>📏 平均数、中位数、众数</h4>
+        <p><span class="formula">平均数 = 总数量 ÷ 总份数</span>（反映一组数据的总体水平，易受极端值影响）。中位数：将数据按大小排列后位于中间位置的数（不受极端值影响，反映中等水平）。众数：一组数据中出现次数最多的数（反映多数水平）。</p>
+
+        <h4>🎲 可能性</h4>
+        <p>确定事件：一定发生（概率 = 1）或一定不发生（概率 = 0）。不确定事件：可能发生也可能不发生（0 &lt; 概率 &lt; 1）。可能性大小：用分数或百分数表示。游戏规则的公平性判断：双方获胜的可能性相等则公平。用"可能""一定""不可能"描述事件。</p>
+
+      </div></div>
+    </div>
+
+    <!-- Math Module 4: 应用题 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">📋</span> 模块四 · 应用题专题
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>🏃 行程问题</h4>
+        <p>基本关系：<span class="formula">路程 = 速度 × 时间</span>（s = vt）</p>
+        <ul>
+          <li><strong>相遇问题：</strong>两人从两地同时出发相向而行，相遇时间 = 总路程 ÷ 速度和。即 <span class="formula">t = S ÷ (v₁ + v₂)</span></li>
+          <li><strong>追及问题：</strong>两人同向而行，快者追慢者，追及时间 = 路程差 ÷ 速度差。即 <span class="formula">t = S差 ÷ (v快 - v慢)</span></li>
+          <li><strong>环形跑道：</strong>同向而行（追及）：相遇一次快者多跑一圈；反向而行（相遇）：相遇一次合跑一圈</li>
+          <li><strong>流水行船：</strong>顺水速度 = 静水船速 + 水流速度；逆水速度 = 静水船速 - 水流速度；船速 = (顺水速度 + 逆水速度) ÷ 2；水速 = (顺水速度 - 逆水速度) ÷ 2</li>
+          <li><strong>火车过桥：</strong>路程 = 桥长 + 车长（车头上桥到车尾离桥）；火车与人相遇/追及：相对速度的处理</li>
+        </ul>
+
+        <h4>🔧 工程问题</h4>
+        <p>基本关系：<span class="formula">工作总量 = 工作效率 × 工作时间</span>。通常设工作总量为"1"，则工作效率 = 1/完成时间。</p>
+        <ul>
+          <li>两人合作：合作效率 = 甲效率 + 乙效率，合作时间 = 1 ÷ (1/t₁ + 1/t₂)</li>
+          <li>注水排水问题（工程问题变式）：进水效率 - 出水效率 = 净效率</li>
+          <li>中途加入/退出：分段计算各自的工作量</li>
+        </ul>
+
+        <h4>💰 利润与折扣问题</h4>
+        <p>基本关系：<span class="formula">利润 = 售价 - 成本</span>（售价 > 成本为盈利，售价 < 成本为亏损）</p>
+        <ul>
+          <li><strong>利润率：</strong><span class="formula">利润率 = 利润 ÷ 成本 × 100%</span></li>
+          <li><strong>折扣：</strong><span class="formula">现价 = 原价 × 折扣数</span>（如八折即 × 0.8）</li>
+          <li><strong>常见公式：</strong>定价 = 成本 × (1 + 期望利润率)；售价 = 定价 × 折扣 = 成本 × (1 + 实际利润率)</li>
+        </ul>
+
+        <h4>🧪 浓度问题</h4>
+        <p>基本关系：<span class="formula">浓度 = 溶质质量 ÷ 溶液质量 × 100%</span>。溶液质量 = 溶质质量 + 溶剂质量。</p>
+        <ul>
+          <li>稀释（加溶剂）：溶质不变，溶液质量增加，浓度降低</li>
+          <li>浓缩（蒸发溶剂）：溶质不变，溶液质量减少，浓度升高</li>
+          <li>加浓（加溶质）：溶剂不变，溶质和溶液质量增加，浓度升高</li>
+          <li>混合：用溶质质量守恒列方程</li>
+        </ul>
+
+        <h4>🐔 鸡兔同笼问题</h4>
+        <p>经典解法——假设法：假设全是鸡（或全是兔），计算假设情况下的总腿数，与实际腿数比较求差，每只兔比鸡多 2 条腿，用总差 ÷ 单差求出兔（或鸡）的数量。</p>
+        <p><span class="formula">兔数 = (实际总腿数 - 2 × 总头数) ÷ (4 - 2)</span></p>
+        <p><span class="formula">鸡数 = 总头数 - 兔数</span></p>
+        <p>推广：适用于任何"两种物体、两个总量"的问题（如 2 分硬币和 5 分硬币、自行车和三轮车等）。</p>
+
+        <div class="highlight-box math-box">
+          <strong>解应用题的通用步骤：</strong>① 仔细读题，圈出关键数据和问题 ② 画图/列表辅助理解（线段图、示意图）③ 找等量关系 ④ 列算式或方程 ⑤ 计算并检验 ⑥ 写答语（带单位）
+        </div>
+
+      </div></div>
+    </div>
+
+    <!-- Math Module 5: 思维拓展 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">💡</span> 模块五 · 思维拓展
+        <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-content"><div class="acc-inner">
+
+        <h4>🔍 找规律</h4>
+        <ul>
+          <li><strong>数列规律：</strong>等差数列（相邻两项差相等）、等比数列（相邻两项比值相等）、周期数列（数字循环出现）、平方数/立方数规律。常见类型：递增/递减数列、隔项数列、分组数列</li>
+          <li><strong>图形规律：</strong>形状的变化规律（旋转/翻转/增减）、数量的变化规律、颜色的变化规律。解题方法：观察变化趋势 → 找周期 → 用除法确定位置</li>
+          <li><strong>数表规律：</strong>日历表中的数字规律（同行差 1、同列差 7）、乘法表中的规律</li>
+        </ul>
+
+        <h4>🔢 数阵图</h4>
+        <p>将数字填入图形（三角形/正方形/圆形/五角星等）的顶点或边中，使每条线上的数字和相等。解题思路：① 计算所有数字的总和 S ② 设每条线的和为 K，如果 n 条线，则 nK = S + 重叠数计入次数 ③ 根据数字范围和约束条件尝试。常用技巧：找重叠次数最多的位置优先放中间数。</p>
+
+        <h4>🧩 逻辑推理</h4>
+        <ul>
+          <li>排除法：根据已知条件逐步排除不可能的情况，最终确定唯一答案</li>
+          <li>列表法：将条件转化为表格（√ 或 ×），直观呈现逻辑关系</li>
+          <li>假设法：假设某个条件成立，推导是否出现矛盾（反证法思维）</li>
+          <li>真话假话问题：抓住"矛盾双方必有一真一假"的突破口</li>
+        </ul>
+
+        <h4>🚀 奥数入门（选学·思维拓展）</h4>
+        <ul>
+          <li><strong>抽屉原理：</strong>把 n+1 个物体放入 n 个抽屉，至少有一个抽屉里有至少 2 个物体。用于证明"至少存在"类问题</li>
+          <li><strong>容斥原理：</strong>A∪B = A + B - A∩B（两集合），用于计算重叠计数问题</li>
+          <li><strong>牛吃草问题：</strong>核心是找"原有量"和"单位变化量"。公式：原有草量 = (牛数₁ - 草速) × 天数₁ = (牛数₂ - 草速) × 天数₂</li>
+          <li><strong>数的整除：</strong>2/3/4/5/7/8/9/11/13 的整除判定法则。质数与合数、分解质因数、最大公因数与最小公倍数</li>
+          <li><strong>最值问题：</strong>和一定差小积大（周长一定的长方形中正方形面积最大）、积一定差小和小</li>
+        </ul>
+
+        <h4>🧠 数学思想方法总结</h4>
+        <div class="highlight-box math-box">
+          <strong>小学阶段应掌握的六大数学思想：</strong><br>
+          ① <strong>数形结合</strong>——用图形直观理解数量关系（线段图、矩形面积模型）<br>
+          ② <strong>转化思想</strong>——将未知问题转化为已知问题（分数除法→乘法、不规则图形→规则图形）<br>
+          ③ <strong>分类讨论</strong>——按不同情况分别思考（位置不同/范围不同）<br>
+          ④ <strong>方程思想</strong>——用字母表示未知量，建立等量关系<br>
+          ⑤ <strong>对应思想</strong>——找到量与量之间的对应关系（一一对应/倍数对应/差量对应）<br>
+          ⑥ <strong>极限思想</strong>——从极端情况入手分析（最大/最小/最多/最少）
+        </div>
+
+      </div></div>
+    </div>
+
+  </div><!-- end accordion -->
+
+  <!-- Math Checklist -->
+  <div class="checklist-section">
+    <div class="checklist-title">✅ 数学复习进度跟踪</div>
+    <div class="checklist-grid" id="mathChecks">
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================
+     ENGLISH REVIEW
+     ============================================ -->
+<section class="section section-english" id="english">
+<div class="container">
+  <div class="section-tag">04 · English</div>
+  <h2 class="section-heading">英语复习体系<span class="dot">.</span></h2>
+  <p class="section-sub">覆盖词汇积累、语法体系、阅读理解、听力口语、写作入门五大模块，系统提升英语综合能力。</p>
+
+  <!-- Module Overview Cards -->
+  <div class="module-grid">
+    <div class="module-card english">
+      <div class="module-card-num">模块一</div>
+      <div class="module-card-title">📝 词汇积累</div>
+      <div class="module-card-desc">800+核心词汇·分类记忆·拼读规则·词根词缀</div>
+    </div>
+    <div class="module-card english">
+      <div class="module-card-num">模块二</div>
+      <div class="module-card-title">🔤 语法体系</div>
+      <div class="module-card-desc">四大时态·名词代词·形容词副词·句型转换</div>
+    </div>
+    <div class="module-card english">
+      <div class="module-card-num">模块三</div>
+      <div class="module-card-title">📖 阅读理解</div>
+      <div class="module-card-desc">短文阅读技巧·判断题·选择题·完形填空</div>
+    </div>
+    <div class="module-card english">
+      <div class="module-card-num">模块四</div>
+      <div class="module-card-title">🎧 听力与口语</div>
+      <div class="module-card-desc">日常对话·情景交际·听音辨词·语音语调</div>
+    </div>
+    <div class="module-card english">
+      <div class="module-card-num">模块五</div>
+      <div class="module-card-title">✍️ 写作入门</div>
+      <div class="module-card-desc">看图写话·书信日记·50词短文·常见话题</div>
+    </div>
+  </div>
+
+  <!-- Accordion -->
+  <div class="accordion">
+
+    <!-- 模块一：词汇积累 -->
+    <div class="accordion-item open">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">📝</span> 词汇积累：小学阶段核心词汇系统复习
+        <svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-content">
+        <div class="acc-inner">
+          <h4 class="eng-heading">核心词汇分类</h4>
+          <ul>
+            <li><strong>数字与时间</strong>：one—hundred, first—tenth, Monday—Sunday, January—December, oʼclock, half, quarter</li>
+            <li><strong>颜色与形状</strong>：red, yellow, blue, green, purple, pink, circle, square, triangle, star</li>
+            <li><strong>身体与健康</strong>：head, shoulder, knee, foot, stomach, fever, cough, hospital, medicine</li>
+            <li><strong>学校与文具</strong>：classroom, playground, library, pencil, ruler, notebook, homework, exam</li>
+            <li><strong>食物与饮料</strong>：rice, noodle, bread, chicken, vegetable, juice, milk, breakfast, lunch, dinner</li>
+            <li><strong>动物与自然</strong>：cat, dog, elephant, panda, flower, tree, river, mountain, weather, season</li>
+            <li><strong>家庭与职业</strong>：father, mother, uncle, cousin, teacher, doctor, driver, farmer, nurse</li>
+            <li><strong>动作与活动</strong>：run, swim, dance, sing, draw, read, write, listen, speak, play</li>
+            <li><strong>交通与地点</strong>：bus, taxi, train, airport, hospital, supermarket, museum, bank</li>
+          </ul>
+
+          <h4 class="eng-heading">语音与拼读规则</h4>
+          <ul>
+            <li><strong>元音字母发音</strong>：a /æ/ (cat), e /e/ (bed), i /ɪ/ (sit), o /ɒ/ (hot), u /ʌ/ (cup)</li>
+            <li><strong>常见字母组合</strong>：sh /ʃ/ (ship), ch /tʃ/ (chair), th /θ/ (thin) /ð/ (this), wh /w/ (what), ph /f/ (phone)</li>
+            <li><strong>开音节与闭音节</strong>：name (开/aɪ/) vs. cap (闭/æ/), she (开/iː/) vs. bed (闭/e/)</li>
+            <li><strong>重读音节</strong>：单词中有一个音节读得较重较长，如 a-bout /əˈbaʊt/，重音在第二音节</li>
+          </ul>
+
+          <div class="highlight-box eng-box">
+            <strong>🎯 每日积累法</strong>：每天背 8—10 个新单词，按照"艾宾浩斯遗忘曲线"在第 1、2、4、7、15 天复习。准备一个单词本，左侧写英文，右侧写中文和例句，反复遮盖自测。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模块二：语法体系 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">🔤</span> 语法体系：四大时态与核心语法规则
+        <svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-content">
+        <div class="acc-inner">
+          <h4 class="eng-heading">四大时态对照表</h4>
+          <div class="highlight-box eng-box">
+            <strong>一般现在时</strong>：I <em>go</em> to school every day. (习惯性动作)<br>
+            标志词：usually, often, sometimes, always, every day<br>
+            三单变化：he/she/it + 动词-s/-es (go→goes, watch→watches, study→studies)<br><br>
+            <strong>现在进行时</strong>：I <em>am reading</em> a book now. (正在发生)<br>
+            标志词：now, look, listen, at the moment<br>
+            结构：be (am/is/are) + 动词-ing (write→writing, swim→swimming, run→running)<br><br>
+            <strong>一般过去时</strong>：I <em>went</em> to the park yesterday. (过去发生)<br>
+            标志词：yesterday, last week, in 2025, two days ago<br>
+            规则动词 +ed：play→played, like→liked, stop→stopped<br>
+            不规则动词：go→went, see→saw, eat→ate, have→had, do→did<br><br>
+            <strong>一般将来时</strong>：I <em>will go</em> / <em>am going to go</em> to Beijing tomorrow.<br>
+            标志词：tomorrow, next week, in the future, soon<br>
+            结构：will + 动词原形 / be going to + 动词原形
+          </div>
+
+          <h4 class="eng-heading">名词、代词、形容词</h4>
+          <ul>
+            <li><strong>名词复数</strong>：规则变化 (book→books, class→classes, city→cities)，不规则变化 (child→children, foot→feet, mouse→mice, sheep→sheep 单复同形)</li>
+            <li><strong>代词体系</strong>：主格 (I/you/he/she/it/we/they)，宾格 (me/you/him/her/it/us/them)，物主代词 (my/your/his/her/its/our/their)，反身代词 (myself/yourself/himself/herself/itself)</li>
+            <li><strong>形容词比较级</strong>：单音节 +er (tall→taller)，辅元辅双写 (big→bigger)，辅音+y 变 i+er (happy→happier)，多音节 more+原级 (beautiful→more beautiful)，不规则 (good→better, bad→worse, many→more)</li>
+          </ul>
+
+          <h4 class="eng-heading">句型转换</h4>
+          <ul>
+            <li><strong>肯定句→否定句</strong>：be 动词后加 not (He is tall. → He is <em>not</em> tall.) / 行为动词前加 donʼt/doesnʼt/didnʼt (She plays piano. → She <em>doesnʼt</em> play piano.)</li>
+            <li><strong>肯定句→一般疑问句</strong>：be 动词提句首 (He is tall. → <em>Is</em> he tall?) / 加 Do/Does/Did 提句首 (She plays piano. → <em>Does</em> she play piano?)</li>
+            <li><strong>对划线部分提问</strong>：确定疑问词 (what/where/when/who/why/how) → 一般疑问句语序 → 去掉划线部分</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模块三：阅读理解 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">📖</span> 阅读理解：短文阅读技巧与答题策略
+        <svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-content">
+        <div class="acc-inner">
+          <h4 class="eng-heading">常考题型与解题方法</h4>
+          <ul>
+            <li><strong>判断题 (True/False)</strong>：先读题，带着关键词回原文定位。注意区分"False"（与原文矛盾）和"Not Given"（原文未提及）</li>
+            <li><strong>选择题 (Multiple Choice)</strong>：先读选项划关键词，扫读文章定位关键句。排除法去错留对，注意干扰项常为"张冠李戴"或"夸大范围"</li>
+            <li><strong>完形填空 (Cloze Test)</strong>：通读全文了解大意→逐空分析语法和语境→代入后检查逻辑。重点考：词汇辨析、固定搭配、上下文逻辑、时态一致</li>
+            <li><strong>阅读理解问答题</strong>：用完整句子回答，注意人称和时态转换。答案通常就在原文中，不需要自己发挥</li>
+          </ul>
+
+          <h4 class="eng-heading">阅读策略</h4>
+          <ul>
+            <li><strong>略读 (Skimming)</strong>：快速浏览首段、末段、每段首句，了解文章大意和主题</li>
+            <li><strong>扫读 (Scanning)</strong>：带着具体问题，在文章中快速寻找数字、人名、地名、日期等关键信息</li>
+            <li><strong>猜词策略</strong>：遇到生词不慌张——通过上下文语境、词根词缀（如 un-表否定, -ful 表"充满"）、或图片和图注猜测词义</li>
+            <li><strong>关键词定位</strong>：题目中的关键词（数字、专有名词、特殊动词）就是"定位器"，快速回到原文找到对应位置</li>
+          </ul>
+
+          <div class="highlight-box eng-box">
+            <strong>🎯 每日训练建议</strong>：每天精读一篇短文（50—100词），完成 3—5 道题。精读后进行"回译"训练：把短文口头翻译成中文，再把中文翻译回英文，对照原文找差距。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模块四：听力与口语 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">🎧</span> 听力与口语：日常对话与情景交际
+        <svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-content">
+        <div class="acc-inner">
+          <h4 class="eng-heading">常见情景交际用语</h4>
+          <div class="highlight-box eng-box">
+            <strong>问候与告别</strong><br>
+            — How are you? → Iʼm fine, thank you. / Not bad. / Pretty good.<br>
+            — Nice to meet you. → Nice to meet you, too.<br>
+            — See you later. → See you. / Bye-bye. / Take care.<br><br>
+            <strong>感谢与道歉</strong><br>
+            — Thank you so much! → Youʼre welcome. / My pleasure. / Donʼt mention it.<br>
+            — Iʼm sorry. → Thatʼs OK. / It doesnʼt matter. / Never mind.<br><br>
+            <strong>请求与建议</strong><br>
+            — Can I use your pen? → Sure. / Of course. / Sorry, Iʼm using it.<br>
+            — Letʼs go to the park! → Good idea! / Sounds great! / Why not?<br><br>
+            <strong>询问信息</strong><br>
+            — Whatʼs the weather like? → Itʼs sunny/cloudy/rainy/windy.<br>
+            — How much is this T-shirt? → Itʼs 50 yuan.<br>
+            — Where is the library? → Go straight and turn left.
+          </div>
+
+          <h4 class="eng-heading">听力训练方法</h4>
+          <ul>
+            <li><strong>听前预测</strong>：快速浏览题目和选项，预测对话可能发生的场景（学校/家庭/商店/医院）和话题</li>
+            <li><strong>听中笔记</strong>：重点关注时间、数字、人名、地点、原因等关键信息，学会用简写快速记录</li>
+            <li><strong>听后检查</strong>：检查语法一致性（时态、人称、单复数），确保答案完整</li>
+            <li><strong>日常磨耳</strong>：每天听 10—15 分钟英语（课本录音、英文儿歌、简单动画），跟读模仿语音语调</li>
+          </ul>
+
+          <div class="highlight-box eng-box">
+            <strong>🎯 听力提分关键</strong>：小升初英语听力主要考"听音辨词"和"情景对话理解"。建议用课本书后 CD 反复听，做到"听到上句能接下句"的熟练度。考试时录音通常播放两遍，第一遍快速选答案，第二遍检查确认。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模块五：写作入门 -->
+    <div class="accordion-item">
+      <button class="acc-trigger" onclick="toggleAccordion(this)">
+        <span class="acc-trigger-icon">✍️</span> 写作入门：从看图写话到话题作文
+        <svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-content">
+        <div class="acc-inner">
+          <h4 class="eng-heading">常考作文类型</h4>
+          <ul>
+            <li><strong>看图写话</strong>：观察图片中的时间、地点、人物、事件→确定时态→列关键词→扩展成句。常用开头：Look at this picture. / In this picture, we can see...</li>
+            <li><strong>书信/邮件</strong>：格式：称呼 (Dear ___,) → 正文 → 结束语 (Yours, / Best wishes,) → 署名。考试常考邀请信、感谢信、介绍信</li>
+            <li><strong>日记</strong>：格式：星期+日期+天气 → 正文 (用过去时)。开头常用：Today was a ___ day. / I had a ___ day today.</li>
+            <li><strong>话题作文</strong>：My Family / My School / My Favorite Animal / My Last Weekend / A Plan for Summer Holiday 等高频话题</li>
+          </ul>
+
+          <h4 class="eng-heading">写作五步法</h4>
+          <ol>
+            <li><strong>审题</strong>：明确人称（第一人称/第三人称）、时态（一般现在/一般过去/将来）、字数要求（通常 40—60 词）</li>
+            <li><strong>列提纲</strong>：开头 1—2 句（点题）→ 中间 3—5 句（展开）→ 结尾 1—2 句（总结/感受）</li>
+            <li><strong>写草稿</strong>：用简单句写作，不确定的词用同义词替换，不确定的语法用简单结构</li>
+            <li><strong>修改检查</strong>：检查时态一致、主谓一致、单复数、冠词 (a/an/the)、标点大小写</li>
+            <li><strong>誊写</strong>：字迹工整，词与词之间留一个字母的空隙，段落开头空两格</li>
+          </ol>
+
+          <div class="highlight-box eng-box">
+            <strong>🎯 写作提分技巧</strong>：小升初英语作文扣分最多的是"中式英语"和"时态用错"。建议背诵 10—15 个万能句型（如 I think..., It is + adj. + for sb. + to do..., There be...），考试时灵活套用。字迹工整可加 1—2 分印象分。
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end accordion -->
+
+  <!-- English Checklist -->
+  <div class="checklist-section">
+    <div class="checklist-title">✅ 英语复习进度跟踪</div>
+    <div class="checklist-grid" id="englishChecks">
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================
+     DAILY SCHEDULE
+     ============================================ -->
+<section class="section" id="schedule">
+<div class="container">
+  <div class="section-tag">05 · Schedule</div>
+  <h2 class="section-heading">每日作息建议<span class="dot">.</span></h2>
+  <p class="section-sub">合理的时间规划是高效复习的基础。以下为建议作息，可根据孩子实际情况灵活调整。</p>
+
+  <div class="schedule-grid">
+    <!-- 工作日 -->
+    <div class="schedule-card">
+      <div class="schedule-card-header"><span class="icon">📅</span> 周一至周五</div>
+      <table class="schedule-table">
+        <thead><tr><th>时段</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="time">06:30—07:00</td><td class="task">起床、晨读（古诗文/英语单词）</td></tr>
+          <tr><td class="time">07:00—07:30</td><td class="task">早餐</td></tr>
+          <tr><td class="time">07:30—16:00</td><td class="task">学校上课（认真听讲、完成校内作业）</td></tr>
+          <tr><td class="time">16:00—16:30</td><td class="task">休息、加餐、轻度运动</td></tr>
+          <tr><td class="time">16:30—18:00</td><td class="task">校内作业（优先完成，不留尾巴）</td></tr>
+          <tr><td class="time">18:00—19:00</td><td class="task">晚餐、休息</td></tr>
+          <tr><td class="time">19:00—19:50</td><td class="task">语文复习（按当日计划）</td></tr>
+          <tr><td class="time">19:50—20:00</td><td class="task">休息</td></tr>
+          <tr><td class="time">20:00—20:50</td><td class="task">数学复习（按当日计划）</td></tr>
+          <tr><td class="time">20:50—21:00</td><td class="task">休息</td></tr>
+          <tr><td class="time">21:00—21:25</td><td class="task">英语复习（词汇/语法/阅读交替）</td></tr>
+          <tr><td class="time">21:25—21:35</td><td class="task">整理每日错题</td></tr>
+          <tr><td class="time">21:35—22:00</td><td class="task">洗漱、准备就寝</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 周末 -->
+    <div class="schedule-card">
+      <div class="schedule-card-header"><span class="icon">🌞</span> 周六至周日</div>
+      <table class="schedule-table">
+        <thead><tr><th>时段</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="time">07:30—08:00</td><td class="task">起床、晨读</td></tr>
+          <tr><td class="time">08:00—08:30</td><td class="task">早餐</td></tr>
+          <tr><td class="time">08:30—09:30</td><td class="task">语文专项复习（阅读/写作重点）</td></tr>
+          <tr><td class="time">09:30—10:00</td><td class="task">休息、户外活动</td></tr>
+          <tr><td class="time">10:00—11:00</td><td class="task">数学专项复习（应用题/薄弱点）</td></tr>
+          <tr><td class="time">11:00—11:30</td><td class="task">英语专项（听力/语法/单词）</td></tr>
+          <tr><td class="time">11:30—14:00</td><td class="task">午餐、午休</td></tr>
+          <tr><td class="time">14:00—15:00</td><td class="task">错题回顾 + 知识梳理/思维导图</td></tr>
+          <tr><td class="time">15:00—17:00</td><td class="task">自由活动 / 体育锻炼 / 兴趣班</td></tr>
+          <tr><td class="time">17:00—18:00</td><td class="task">课外阅读（文学/科普/历史）</td></tr>
+          <tr><td class="time">18:00—19:30</td><td class="task">晚餐、家庭时间</td></tr>
+          <tr><td class="time">19:30—21:00</td><td class="task">模拟卷（周六）/ 本周总结（周日）</td></tr>
+          <tr><td class="time">21:00—22:00</td><td class="task">自由阅读、准备就寝</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:24px;">
+    <strong>注意事项：</strong>① 每学习 45-50 分钟后休息 5-10 分钟（远眺/活动身体）② 手机/平板等电子设备在学习时间远离桌面 ③ 周末至少保证半天完全自由时间，避免疲劳 ④ 保证每天 8-9 小时睡眠，避免熬夜 ⑤ 每天至少 30 分钟户外运动，保护视力、增强体能
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================
+     DAILY CHECK-IN
+     ============================================ -->
+<section class="section" id="checkin">
+<div class="container">
+  <div class="section-tag">06 · Check-in</div>
+  <h2 class="section-heading">每日打卡<span class="dot">.</span></h2>
+  <p class="section-sub">每天完成三科复习后点击打卡，记录每一天的努力。坚持就是胜利！</p>
+
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;">
+    <div class="checkin-streak-badge">🔥 连续打卡 <strong id="streakCount">0</strong> 天</div>
+    <span style="font-size:0.82rem;color:var(--text-muted);">本周完成率: <strong id="weekPercent" style="color:var(--gold);">0%</strong></span>
+  </div>
+
+  <div class="checkin-calendar" id="checkinGrid"></div>
+</div>
+</section>
+
+<!-- ============================================
+     FOOTER / RESOURCES
+     ============================================ -->
+<section class="section" id="resources">
+<div class="container">
+  <div class="section-tag">07 · Resources</div>
+  <h2 class="section-heading">推荐资源<span class="dot">.</span></h2>
+  <p class="section-sub">精选教辅资料与在线资源，辅助课内复习与课外拓展。</p>
+
+  <div class="footer-resources">
+    <div class="resource-card">
+      <div class="resource-cat">语文教辅</div>
+      <div class="resource-name">《小学语文知识大全》</div>
+      <div class="resource-desc">系统梳理小学阶段全部语文知识点，适合基础知识查漏补缺</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-cat">语文教辅</div>
+      <div class="resource-name">《小升初语文阅读专项训练》</div>
+      <div class="resource-desc">精选各类文体阅读真题，含详细答题模板和解题思路</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-cat">数学教辅</div>
+      <div class="resource-name">《小学数学总复习》</div>
+      <div class="resource-desc">按知识模块分类，每章含知识梳理、典型例题和分层练习</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-cat">数学教辅</div>
+      <div class="resource-name">《小升初数学应用题分类精讲》</div>
+      <div class="resource-desc">五大经典题型分类训练，每类 20+ 道例题由易到难递进</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-cat">综合卷</div>
+      <div class="resource-name">历年小升初真题汇编</div>
+      <div class="resource-desc">近三年各地小升初真题，用于第三阶段全真模拟</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-cat">古诗文</div>
+      <div class="resource-name">《小学生必背古诗词 75+80 首》</div>
+      <div class="resource-desc">含注释、译文、赏析、诗人简介，晨读和默写的好帮手</div>
+    </div>
+  </div>
+
+  <div class="gold-line center"></div>
+
+  <p class="footer-text">
+    计划的执行比计划本身更重要。坚持每一天，积少成多，聚沙成塔。<br>
+    祝每一位六年级学子都能在最后的冲刺中超越自我，自信迈入初中生活。
+  </p>
+
+</div>
+</section>
+
+<!-- Mobile Tab Bar -->
+<nav class="tab-bar" id="tabBar">
+  <button class="tab-btn active" data-tab="overview"><span class="tab-icon">🏠</span>总览</button>
+  <button class="tab-btn" data-tab="chinese"><span class="tab-icon">📖</span>语文</button>
+  <button class="tab-btn" data-tab="math"><span class="tab-icon">📐</span>数学</button>
+  <button class="tab-btn" data-tab="english"><span class="tab-icon">🔤</span>英语</button>
+  <button class="tab-btn" data-tab="mine"><span class="tab-icon">👤</span>我的</button>
+</nav>
+
+<!-- Pomodoro Overlay -->
+<div class="pomo-overlay" id="pomoOverlay">
+  <button class="pomo-close-btn" id="pomoClose">✕</button>
+  <div class="pomo-label" id="pomoLabelM">专注 25 分钟</div>
+  <div class="pomo-ring">
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      <circle class="pomo-ring-bg" cx="80" cy="80" r="72"/>
+      <circle class="pomo-ring-fill" id="pomoRingFillM" cx="80" cy="80" r="72"
+              stroke-dasharray="452.39" stroke-dashoffset="0"/>
+    </svg>
+    <div class="pomo-clock" id="pomoClockM" style="font-size:3.5rem;">25:00</div>
+  </div>
+  <div class="pomo-btn-row">
+    <button class="pomo-btn primary" id="pomoStartM">开始</button>
+    <button class="pomo-btn" id="pomoResetM">重置</button>
+  </div>
+</div>
+
+<!-- Tab page containers (filled by JS on mobile) -->
+<div id="tabOverview" class="tab-page active"></div>
+<div id="tabChinese" class="tab-page"></div>
+<div id="tabMath" class="tab-page"></div>
+<div id="tabEnglish" class="tab-page"></div>
+<div id="tabMine" class="tab-page"></div>
+
+</div><!-- end .page -->
+
+<!-- Pomodoro Timer -->
+<button class="pomo-fab" id="pomoFab" title="番茄钟">🍅</button>
+<div class="pomo-panel" id="pomoPanel">
+  <div class="pomo-label" id="pomoLabel">专注 25 分钟</div>
+  <div class="pomo-ring">
+    <svg width="140" height="140" viewBox="0 0 140 140">
+      <circle class="pomo-ring-bg" cx="70" cy="70" r="64"/>
+      <circle class="pomo-ring-fill" id="pomoRingFill" cx="70" cy="70" r="64"
+              stroke-dasharray="402.12" stroke-dashoffset="0"/>
+    </svg>
+    <div class="pomo-clock" id="pomoClock">25:00</div>
+  </div>
+  <div class="pomo-btn-row">
+    <button class="pomo-btn primary" id="pomoStart">开始</button>
+    <button class="pomo-btn" id="pomoReset">重置</button>
+  </div>
+</div>
+
+<script>
+/* ============================================
+   Accordion
+   ============================================ */
+function toggleAccordion(btn) {
+  const item = btn.parentElement;
+  item.classList.toggle('open');
+}
+
+/* ============================================
+   Scroll: progress bar + nav active
+   ============================================ */
+const progressFill = document.getElementById('progressFill');
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = {};
+
+navLinks.forEach(a => {
+  const id = a.getAttribute('href').slice(1);
+  const el = document.getElementById(id);
+  if (el) sections[id] = el;
+});
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? Math.min(100, (scrollTop / docH) * 100) : 0;
+  progressFill.style.width = pct + '%';
+
+  // Update active nav
+  let current = 'plan';
+  for (const [id, el] of Object.entries(sections)) {
+    if (el.offsetTop - 100 <= scrollTop) current = id;
+  }
+  navLinks.forEach(a => {
+    const href = a.getAttribute('href').slice(1);
+    a.classList.toggle('active', href === current);
+  });
+});
+
+/* ============================================
+   Checklist — localStorage persistence
+   ============================================ */
+function buildChecklist(containerId, storageKey, items) {
+  const container = document.getElementById(containerId);
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+
+  items.forEach((item, i) => {
+    const li = document.createElement('div');
+    li.className = 'check-item' + (saved[i] ? ' done' : '');
+    li.innerHTML = `<span class="check-box"><span class="check-mark">✓</span></span><span class="check-label">${item}</span>`;
+    li.addEventListener('click', () => {
+      li.classList.toggle('done');
+      const state = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      state[i] = li.classList.contains('done');
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    });
+    container.appendChild(li);
+  });
+}
+
+buildChecklist('chineseChecks', 'cn-checks', [
+  '拼音声母韵母整体认读复习',
+  '形近字与多音字辨析整理',
+  '近义词反义词成语积累（完成 50+）',
+  '病句六大类型识别与修改训练',
+  '记叙文阅读答题模板训练',
+  '说明文阅读答题模板训练',
+  '古诗词鉴赏专项训练',
+  '记叙文写作 3 篇以上练习',
+  '应用文格式专项训练',
+  '必背古诗词 75 首第一轮默写',
+  '文言文实词虚词积累',
+  '全真模拟卷完成 3 套以上',
+  '错题本整理与回顾',
+]);
+
+buildChecklist('mathChecks', 'ma-checks', [
+  '分数四则运算综合练习',
+  '百分数应用题（折扣/税率/利率）',
+  '比和比例专项训练',
+  '简易方程与列方程解应用题',
+  '圆的周长与面积公式应用',
+  '圆柱圆锥表面积与体积计算',
+  '图形变换（平移/旋转/对称）',
+  '统计图绘制与数据分析',
+  '行程问题（相遇/追及/流水）专项突破',
+  '工程问题专项训练',
+  '利润与折扣问题专项训练',
+  '鸡兔同笼与浓度问题',
+  '全真模拟卷完成 3 套以上',
+  '错题本整理与回顾',
+  '数学思想方法总结',
+]);
+
+buildChecklist('englishChecks', 'en-checks', [
+  '小学800词分类复习完成',
+  '自然拼读与音标规则掌握',
+  '一般现在时专项训练',
+  '现在进行时专项训练',
+  '一般过去时专项训练',
+  '一般将来时专项训练',
+  '名词单复数与所有格复习',
+  '代词（人称/物主/反身）辨析',
+  '形容词比较级与最高级',
+  '句型转换（否定/疑问/划线提问）',
+  '阅读理解20篇以上练习',
+  '听力情景对话专项训练',
+  '小升初英语模拟卷3套完成',
+  '英语写作10篇练习',
+  '错题本整理与回顾',
+]);
+
+/* ============================================
+   Accordion: open first item by default
+   ============================================ */
+document.querySelectorAll('.accordion').forEach(acc => {
+  const first = acc.querySelector('.accordion-item');
+  if (first) first.classList.add('open');
+});
+
+/* Countdown Timer */
+const DEADLINE = new Date('2026-06-30T08:00:00+08:00');
+function updateCountdown() {
+  const diff = Math.max(0, DEADLINE - Date.now());
+  document.getElementById('cd-days').textContent = String(Math.floor(diff / 864e5)).padStart(2, '0');
+  document.getElementById('cd-hours').textContent = String(Math.floor((diff % 864e5) / 36e5)).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(Math.floor((diff % 36e5) / 6e4)).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(Math.floor((diff % 6e4) / 1e3)).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* Daily Check-In System */
+const CHECKIN_KEY = 'daily-checks';
+const SUBJECTS = ['chinese', 'math', 'english'];
+const DOT_CLASSES = { chinese: 'chinese-dot', math: 'math-dot', english: 'english-dot' };
+
+function getWeekDates() {
+  const now = new Date();
+  const day = now.getDay();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - (day === 0 ? 6 : day - 1));
+  monday.setHours(0, 0, 0, 0);
+  const dates = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    dates.push(d);
+  }
+  return dates;
+}
+
+function dateKey(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function renderCheckin() {
+  const grid = document.getElementById('checkinGrid');
+  const saved = JSON.parse(localStorage.getItem(CHECKIN_KEY) || '{}');
+  const dates = getWeekDates();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const todayKey = dateKey(today);
+  const dayNames = ['日', '一', '二', '三', '四', '五', '六'];
+
+  grid.innerHTML = '';
+
+  let streak = 0;
+  let check = new Date(today);
+  while (true) {
+    const ck = dateKey(check);
+    const dayData = saved[ck];
+    if (dayData && SUBJECTS.every(function(s) { return dayData[s]; })) {
+      streak++;
+      check.setDate(check.getDate() - 1);
+    } else break;
+  }
+  document.getElementById('streakCount').textContent = streak;
+
+  let weekDone = 0;
+  dates.forEach(function(d) {
+    var key = dateKey(d);
+    var dayData = saved[key] || {};
+    var isToday = d.getTime() === today.getTime();
+    var allDone = SUBJECTS.every(function(s) { return dayData[s]; });
+    if (allDone && !isToday) weekDone++;
+
+    var card = document.createElement('div');
+    card.className = 'day-card' + (isToday ? ' today' : '') + (allDone ? ' done-all' : '');
+    card.innerHTML = '<div class="day-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</div>' +
+      '<div class="day-name">周' + dayNames[d.getDay()] + '</div>' +
+      '<div class="day-dot-row">' +
+        SUBJECTS.map(function(s) {
+          return '<span class="day-dot ' + (DOT_CLASSES[s] || '') + (dayData[s] ? ' done' : '') + '"></span>';
+        }).join('') +
+      '</div>';
+
+    card.addEventListener('click', (function(dd, kk) {
+      return function() {
+        var cur = JSON.parse(localStorage.getItem(CHECKIN_KEY) || '{}');
+        var ent = cur[kk] || {};
+        var allNow = SUBJECTS.every(function(s) { return ent[s]; });
+        SUBJECTS.forEach(function(s) { ent[s] = !allNow; });
+        cur[kk] = ent;
+        localStorage.setItem(CHECKIN_KEY, JSON.stringify(cur));
+        renderCheckin();
+      };
+    })(d, key));
+
+    grid.appendChild(card);
+  });
+
+  var todayIdx = dates.findIndex(function(d) { return d.getTime() === today.getTime(); });
+  var daysUpToToday = Math.min(todayIdx + 1, 7);
+  var pct = daysUpToToday > 0 ? Math.round((weekDone / daysUpToToday) * 100) : 0;
+  document.getElementById('weekPercent').textContent = pct + '%';
+}
+
+renderCheckin();
+
+/* Pomodoro Timer */
+var CIRCUMFERENCE = 2 * Math.PI * 64;
+var FOCUS_MIN = 25;
+var BREAK_MIN = 5;
+var pomoTimer = null;
+var pomoSeconds = FOCUS_MIN * 60;
+var pomoRunning = false;
+var pomoIsBreak = false;
+
+var pomoFab = document.getElementById('pomoFab');
+var pomoPanel = document.getElementById('pomoPanel');
+var pomoClock = document.getElementById('pomoClock');
+var pomoLabel = document.getElementById('pomoLabel');
+var pomoRingFill = document.getElementById('pomoRingFill');
+var pomoStart = document.getElementById('pomoStart');
+var pomoReset = document.getElementById('pomoReset');
+
+function fmtPomo(s) {
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function updatePomoDisplay() {
+  pomoClock.textContent = fmtPomo(pomoSeconds);
+  var total = (pomoIsBreak ? BREAK_MIN : FOCUS_MIN) * 60;
+  var offset = CIRCUMFERENCE * (1 - pomoSeconds / total);
+  pomoRingFill.setAttribute('stroke-dashoffset', offset);
+  pomoRingFill.classList.toggle('break', pomoIsBreak);
+  pomoFab.classList.toggle('running', pomoRunning);
+}
+
+pomoFab.addEventListener('click', function() {
+  pomoPanel.classList.toggle('open');
+});
+
+pomoStart.addEventListener('click', function() {
+  if (pomoRunning) {
+    clearInterval(pomoTimer);
+    pomoRunning = false;
+    pomoStart.textContent = '继续';
+  } else {
+    pomoRunning = true;
+    pomoStart.textContent = '暂停';
+    pomoTimer = setInterval(function() {
+      if (pomoSeconds <= 0) {
+        clearInterval(pomoTimer);
+        pomoRunning = false;
+        pomoIsBreak = !pomoIsBreak;
+        pomoSeconds = (pomoIsBreak ? BREAK_MIN : FOCUS_MIN) * 60;
+        pomoLabel.textContent = pomoIsBreak ? '休息 5 分钟' : '专注 25 分钟';
+        pomoStart.textContent = '开始';
+        updatePomoDisplay();
+        try {
+          var ctx = new (window.AudioContext || window.webkitAudioContext)();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.frequency.value = 800; gain.gain.value = 0.1;
+          osc.start(); osc.stop(ctx.currentTime + 0.15);
+        } catch(e) {}
+        return;
+      }
+      pomoSeconds--;
+      updatePomoDisplay();
+    }, 1000);
+  }
+  updatePomoDisplay();
+});
+
+pomoReset.addEventListener('click', function() {
+  clearInterval(pomoTimer);
+  pomoRunning = false;
+  pomoIsBreak = false;
+  pomoSeconds = FOCUS_MIN * 60;
+  pomoLabel.textContent = '专注 25 分钟';
+  pomoStart.textContent = '开始';
+  updatePomoDisplay();
+});
+
+pomoRingFill.setAttribute('stroke-dasharray', CIRCUMFERENCE);
+updatePomoDisplay();
+
+/* ============================================
+   Mobile: Tab System
+   ============================================ */
+(function() {
+  var isMobile = window.matchMedia('(max-width: 768px)').matches;
+  if (!isMobile) return;
+
+  /* --- Wrap sections into tab pages --- */
+  var mapping = {
+    overview: ['hero', 'plan', 'schedule'],
+    chinese: ['chinese'],
+    math: ['math'],
+    english: ['english'],
+    mine: ['checkin', 'resources']
+  };
+
+  Object.keys(mapping).forEach(function(tab) {
+    var page = document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1));
+    mapping[tab].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && page) page.appendChild(el);
+    });
+  });
+
+  /* --- Tab switching --- */
+  var btns = document.querySelectorAll('.tab-btn');
+  var pages = document.querySelectorAll('.tab-page');
+
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var tab = this.dataset.tab;
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      pages.forEach(function(p) { p.classList.remove('active'); });
+      this.classList.add('active');
+      var targetPage = document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1));
+      if (targetPage) targetPage.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+  });
+
+  /* --- Pomodoro overlay: link mobile overlay to desktop timer --- */
+  var pomoOverlay = document.getElementById('pomoOverlay');
+  var pomoCloseBtn = document.getElementById('pomoClose');
+  var pomoStartM = document.getElementById('pomoStartM');
+  var pomoResetM = document.getElementById('pomoResetM');
+  var pomoClockM = document.getElementById('pomoClockM');
+  var pomoLabelM = document.getElementById('pomoLabelM');
+  var pomoRingFillM = document.getElementById('pomoRingFillM');
+
+  // Open overlay from "我的" tab button
+  var pomoTrigger = document.getElementById('pomoTrigger');
+  if (!pomoTrigger) {
+    pomoTrigger = document.createElement('button');
+    pomoTrigger.id = 'pomoTrigger';
+    pomoTrigger.className = 'pomo-btn primary';
+    pomoTrigger.textContent = '🍅 开始番茄钟';
+    pomoTrigger.style.cssText = 'width:100%;margin-top:12px;padding:14px;font-size:1rem;';
+    pomoTrigger.addEventListener('click', function() { pomoOverlay.classList.add('open'); });
+    var tabMine = document.getElementById('tabMine');
+    if (tabMine) {
+      var ref = tabMine.querySelector('.checklist-section') || tabMine.querySelector('#checkin') || tabMine.lastElementChild;
+      if (ref) ref.parentNode.insertBefore(pomoTrigger, ref.nextSibling);
+    }
+  }
+
+  pomoCloseBtn.addEventListener('click', function() { pomoOverlay.classList.remove('open'); });
+
+  // Override pomodoro display to update both desktop and mobile
+  var origUpdatePomo = updatePomoDisplay;
+  updatePomoDisplay = function() {
+    origUpdatePomo();
+    // Also update mobile overlay
+    if (pomoClockM) pomoClockM.textContent = fmtPomo(pomoSeconds);
+    if (pomoLabelM) pomoLabelM.textContent = pomoIsBreak ? '休息 5 分钟' : '专注 25 分钟';
+    if (pomoRingFillM) {
+      var t = (pomoIsBreak ? BREAK_MIN : FOCUS_MIN) * 60;
+      var o = (2 * Math.PI * 72) * (1 - pomoSeconds / t);
+      pomoRingFillM.setAttribute('stroke-dashoffset', o);
+      pomoRingFillM.classList.toggle('break', pomoIsBreak);
+    }
+    // Update tab bar icon
+    var mineBtn = document.querySelector('.tab-btn[data-tab="mine"]');
+    if (mineBtn && pomoRunning) {
+      mineBtn.querySelector('.tab-icon').textContent = '🍅';
+    } else if (mineBtn) {
+      mineBtn.querySelector('.tab-icon').textContent = '👤';
+    }
+  };
+
+  pomoStartM.addEventListener('click', function() {
+    if (pomoRunning) {
+      clearInterval(pomoTimer);
+      pomoRunning = false;
+      pomoStart.textContent = '继续';
+      pomoStartM.textContent = '继续';
+    } else {
+      pomoRunning = true;
+      pomoStart.textContent = '暂停';
+      pomoStartM.textContent = '暂停';
+      pomoTimer = setInterval(function() {
+        if (pomoSeconds <= 0) {
+          clearInterval(pomoTimer);
+          pomoRunning = false;
+          pomoIsBreak = !pomoIsBreak;
+          pomoSeconds = (pomoIsBreak ? BREAK_MIN : FOCUS_MIN) * 60;
+          pomoLabel.textContent = pomoIsBreak ? '休息 5 分钟' : '专注 25 分钟';
+          pomoStart.textContent = '开始';
+          pomoStartM.textContent = '开始';
+          updatePomoDisplay();
+          try {
+            var ctx = new (window.AudioContext || window.webkitAudioContext)();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.frequency.value = 800; gain.gain.value = 0.1;
+            osc.start(); osc.stop(ctx.currentTime + 0.15);
+          } catch(e) {}
+          return;
+        }
+        pomoSeconds--;
+        updatePomoDisplay();
+      }, 1000);
+    }
+    updatePomoDisplay();
+  });
+
+  pomoResetM.addEventListener('click', function() {
+    clearInterval(pomoTimer);
+    pomoRunning = false;
+    pomoIsBreak = false;
+    pomoSeconds = FOCUS_MIN * 60;
+    pomoLabel.textContent = '专注 25 分钟';
+    pomoStart.textContent = '开始';
+    pomoStartM.textContent = '开始';
+    updatePomoDisplay();
+  });
+
+  /* --- Dynamic accordion height on mobile --- */
+  var origToggle = toggleAccordion;
+  toggleAccordion = function(btn) {
+    var item = btn.parentElement;
+    var content = item.querySelector('.acc-content');
+    var inner = item.querySelector('.acc-inner');
+    if (item.classList.contains('open')) {
+      content.style.maxHeight = '0';
+      item.classList.remove('open');
+    } else {
+      content.style.maxHeight = (inner ? inner.scrollHeight + 40 : 2000) + 'px';
+      item.classList.add('open');
+    }
+  };
+
+  // Init: set max-height on already-open items
+  document.querySelectorAll('.accordion-item.open').forEach(function(item) {
+    var inner = item.querySelector('.acc-inner');
+    var content = item.querySelector('.acc-content');
+    if (inner && content && isMobile) {
+      content.style.maxHeight = (inner.scrollHeight + 40) + 'px';
+    }
+  });
+
+  /* --- Check-in: scroll today into view on mobile --- */
+  var origRenderCheckin = renderCheckin;
+  renderCheckin = function() {
+    origRenderCheckin();
+    if (isMobile) {
+      setTimeout(function() {
+        var todayCard = document.querySelector('.day-card.today');
+        if (todayCard) todayCard.scrollIntoView({ inline: 'center', behavior: 'smooth' });
+      }, 100);
+    }
+  };
+
+  /* --- Storage event: sync across tabs --- */
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'cn-checks' || e.key === 'ma-checks' || e.key === 'en-checks') {
+      var state = JSON.parse(e.newValue || '{}');
+      var containers = { 'cn-checks': 'chineseChecks', 'ma-checks': 'mathChecks', 'en-checks': 'englishChecks' };
+      var cid = containers[e.key];
+      if (cid) {
+        var items = document.querySelectorAll('#' + cid + ' .check-item');
+        items.forEach(function(item, i) {
+          if (state[i]) item.classList.add('done');
+          else item.classList.remove('done');
+        });
+      }
+    }
+    if (e.key === 'daily-checks') renderCheckin();
+  });
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('./sw.js').catch(function() {});
+}
+</script>
+</body>
+</html>
