@@ -1,0 +1,24 @@
+{
+  "name": "六年级复习计划",
+  "short_name": "复习计划",
+  "description": "小升初六年级语文数学英语三科系统复习",
+  "start_url": "./六年级复习计划.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#06060b",
+  "background_color": "#06060b",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
