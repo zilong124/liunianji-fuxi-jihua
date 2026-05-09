@@ -2,7 +2,7 @@
   "name": "六年级复习计划",
   "short_name": "复习计划",
   "description": "小升初六年级语文数学英语三科系统复习",
-  "start_url": "./六年级复习计划.html",
+  "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#06060b",
